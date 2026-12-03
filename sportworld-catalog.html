@@ -1,0 +1,1031 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SportWorld — весь спорт в одном месте</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--teal:#7C4DFF;--teal-d:#6A3DE8;--purple:#A98BFF;--red:#E10600;--red-l:#FF4D5A;--bg:#000;--card:#0F0F14;--ink:#F5F3FA;--muted:#A9A3B8;--line:#2A2535;--chip:#1E1533}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;line-height:1.5}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+:focus-visible{outline:3px solid var(--purple);outline-offset:2px}
+
+/* Header */
+header{position:sticky;top:0;z-index:10;background:rgba(0,0,0,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:32px;height:68px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo i{width:36px;height:36px;border-radius:11px;background:var(--teal);display:flex;align-items:center;justify-content:center}
+.logo b{font-size:22px;font-weight:800;color:var(--purple);letter-spacing:-.5px}
+nav.main{display:flex;gap:24px;flex:1}
+nav.main a{font-weight:700;font-size:15px;color:var(--muted);padding:8px 0}
+nav.main a:hover{color:var(--teal)}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 20px;border-radius:12px;font-weight:800;font-size:15px;border:1.5px solid var(--teal)}
+.btn.p{background:var(--teal);color:#fff}.btn.p:hover{background:var(--teal-d)}
+.btn.s{color:var(--teal);background:transparent}.btn.s:hover{background:var(--chip)}
+.btn.c{background:var(--red);border-color:var(--red);color:#fff}.btn.c:hover{background:#B80500}
+
+/* Hero */
+.hero{padding:56px 0 40px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{margin:0 0 16px;font-size:clamp(34px,5vw,56px);line-height:1.05;font-weight:800;letter-spacing:-1.5px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#A98BFF,#FF4D5A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0 0 28px;font-size:18px;color:var(--muted);font-weight:500;max-width:520px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.cta .btn{height:52px;padding:0 28px;font-size:16px}
+.live{background:linear-gradient(135deg,#1A0A2E,#2A0A12);border:1px solid #3A1A4A;color:#fff;border-radius:24px;padding:24px}
+.badge{display:inline-flex;align-items:center;gap:6px;background:var(--red);color:#fff;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:800}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff}
+.live h2{margin:14px 0 6px;font-size:26px;font-weight:800;letter-spacing:-.5px}
+.live p{margin:0 0 20px;color:#C9D5D2;font-size:15px}
+
+/* Categories */
+.cats{display:flex;gap:10px;overflow-x:auto;padding:4px 0 8px}
+.cat{flex:none;height:44px;padding:0 20px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:15px;color:var(--ink)}
+.cat.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.sport-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin:20px 0 8px}
+.sport{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px;transition:.15s}
+.sport:hover{border-color:var(--teal);transform:translateY(-2px)}
+.sport .ic{width:44px;height:44px;border-radius:14px;background:#2A0F16;display:flex;align-items:center;justify-content:center;color:var(--red-l)}
+.sport b{font-size:17px;font-weight:800}
+.sport span{font-size:13px;color:var(--muted);font-weight:500}
+
+/* Sections */
+section.blk{padding:48px 0 8px}
+.sh{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:20px}
+.sh h2{margin:0;font-size:28px;font-weight:800;letter-spacing:-.8px}
+.sh a{font-weight:700;font-size:15px;color:var(--purple)}
+.two{display:grid;grid-template-columns:1.25fr 1fr;gap:32px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;display:flex;align-items:center;gap:16px;margin-bottom:10px}
+.time{width:56px;flex:none;font-weight:800;color:var(--purple)}
+.row .t{flex:1;min-width:0}
+.row .t b{display:block;font-size:16px;font-weight:700}
+.row .t span{font-size:13px;color:var(--muted)}
+.tag{flex:none;padding:4px 12px;border-radius:999px;background:var(--chip);color:var(--purple);font-size:12px;font-weight:700}
+.score{font-size:20px;font-weight:800;flex:none;color:var(--red-l)}
+.lnk{flex:none;font-weight:700;font-size:14px;color:var(--purple);background:none;border:0;padding:8px 0}
+.empty{display:none;text-align:center;color:var(--muted);font-weight:600;padding:24px 0}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.step .n{width:36px;height:36px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.step b{display:block;font-size:18px;margin-bottom:6px}
+.step p{margin:0;color:var(--muted);font-size:15px}
+
+/* Banner + footer */
+.banner{margin:56px 0 0;background:linear-gradient(135deg,#6A3DE8,#B8002C);color:#fff;border-radius:28px;padding:40px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.banner h2{margin:0 0 6px;font-size:28px;letter-spacing:-.8px}
+.banner p{margin:0;opacity:.9}
+.banner .btn{background:#fff;border-color:#fff;color:#3B1F8A;height:52px;padding:0 28px;flex:none}
+footer{margin-top:56px;border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.demo{font-size:12px;margin-top:8px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--chip);border:1px solid var(--teal);color:#fff;padding:12px 20px;border-radius:12px;font-weight:600;font-size:14px;display:none;z-index:20}
+.toast.show{display:block}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;padding-top:32px}
+  .sport-grid{grid-template-columns:repeat(2,1fr)}
+  .two,.steps{grid-template-columns:1fr}
+  nav.main{display:none}.bar{justify-content:space-between}
+  .banner{flex-direction:column;align-items:flex-start;padding:28px}
+}
+
+[hidden]{display:none!important}
+.fbp{padding:56px 0 24px;display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.fbp h1{margin:0 0 14px;font-size:clamp(32px,4.5vw,48px);line-height:1.05;font-weight:800;letter-spacing:-1.2px}
+.fbp h1 em{font-style:normal;background:linear-gradient(90deg,#A98BFF,#FF4D5A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fbp .lead{margin:0 0 32px;font-size:18px;color:var(--muted);font-weight:500;max-width:440px}
+.why{display:flex;flex-direction:column;gap:14px;max-width:440px}
+.why div{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.why i{width:36px;height:36px;border-radius:11px;flex:none;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800}
+.why i.pu{background:var(--chip);color:var(--purple)}
+.why i.rd{background:#2A0F16;color:var(--red-l)}
+.why b{display:block;font-size:16px}
+.why span{font-size:14px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:32px}
+.card label{display:block;font-weight:700;font-size:14px;margin:0 0 10px}
+.fchips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.fchip{height:44px;padding:0 20px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-weight:700;font-size:15px}
+.fchip:hover{border-color:var(--teal)}
+.fchip.on{border:2px solid var(--teal);background:var(--chip);color:var(--purple)}
+.card textarea,.card input[type=email]{width:100%;background:#000;border:1.5px solid var(--line);border-radius:14px;color:var(--ink);font:500 16px Manrope,sans-serif;padding:14px 16px}
+.card textarea{height:150px;resize:none}
+.card input[type=email]{height:52px}
+.card textarea::placeholder,.card input::placeholder{color:#7C7690}
+.card textarea:focus,.card input[type=email]:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+.card .err{border-color:var(--red-l)}
+.cnt{display:flex;justify-content:space-between;font-size:13px;margin:8px 0 24px;color:var(--muted)}
+.cnt .e{color:var(--red-l);font-weight:600}
+.attach{width:100%;height:52px;border:1.5px dashed var(--teal);border-radius:14px;background:transparent;color:var(--purple);font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 20px}
+.attach:hover{background:var(--chip)}
+.note{background:var(--chip);border-radius:14px;padding:14px 16px;font-size:14px;color:var(--muted);margin-bottom:20px}
+.card .btn.p{width:100%;height:54px;font-size:17px}
+.sentp{min-height:62vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:56px 0}
+.sentp .ok{width:120px;height:120px;border-radius:50%;background:var(--chip);border:2px solid var(--teal);display:flex;align-items:center;justify-content:center;margin-bottom:28px;box-shadow:0 0 60px rgba(124,77,255,.35)}
+.sentp h1{margin:0 0 12px;font-size:48px;font-weight:800;letter-spacing:-1.2px}
+.sentp p{margin:0 0 32px;color:var(--muted);font-size:18px;max-width:460px}
+.sentp .cta{justify-content:center}
+@media(max-width:900px){.fbp{grid-template-columns:1fr;gap:32px;padding-top:32px}.card{padding:24px}}
+
+.badge.pu{background:var(--teal)}
+.wp{padding:32px 0 24px}
+.wp .back{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:15px;color:var(--purple);margin-bottom:20px}
+.wgrid{display:grid;grid-template-columns:1fr 340px;gap:32px;align-items:start}
+.player{position:relative;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 30% 20%,#2A1456 0,#0A0612 55%,#1A0508 100%);border:1px solid #3A1A4A;display:flex;align-items:center;justify-content:center}
+.player .badge{position:absolute;left:20px;top:20px}
+.play{width:96px;height:96px;border-radius:50%;border:0;background:var(--red);display:flex;align-items:center;justify-content:center;box-shadow:0 0 60px rgba(225,6,0,.45)}
+.play:hover{background:#B80500}
+.pcap{position:absolute;left:20px;bottom:18px;right:20px;font-size:14px;font-weight:600;color:#C9C2D8}
+.winfo h1{margin:24px 0 8px;font-size:clamp(26px,3.5vw,38px);line-height:1.1;font-weight:800;letter-spacing:-1px}
+.winfo .meta{color:var(--muted);font-size:16px;font-weight:500;margin-bottom:20px}
+.winfo .score-l{display:inline-block;margin-left:12px;font-weight:800;color:var(--red-l)}
+.srcbox{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.srcbox p{margin:0;color:var(--muted);font-size:15px;max-width:520px}
+.srcbox b{display:block;color:var(--ink);margin-bottom:4px;font-size:16px}
+.side h2{margin:0 0 14px;font-size:20px;font-weight:800;letter-spacing:-.4px}
+@media(max-width:900px){.wgrid{grid-template-columns:1fr}.srcbox{flex-direction:column;align-items:flex-start}}
+
+body{position:relative;overflow-x:hidden}
+.bgdeco{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.bgdeco svg{position:absolute;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.22}
+.bgdeco svg.p{color:#7C4DFF}
+.bgdeco svg.r{color:#E10600}
+main,footer{position:relative;z-index:1}
+@media(max-width:900px){.bgdeco svg{opacity:.14}}
+
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lvbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.lvbar .note2{font-size:13px;color:var(--muted);font-weight:500;margin-right:auto}
+.sm{height:40px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:14px}
+.sm:hover{border-color:var(--teal)}
+.mgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:16px}
+.mc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.mh{display:flex;align-items:center;gap:10px}
+.mh .lg{font-size:13px;color:var(--muted);font-weight:500;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mh .badge{margin-left:auto;flex:none}
+.badge.live::before{animation:pl 1.4s infinite}
+.badge.br{background:var(--teal)}
+.badge.fin{background:#2A2535;color:var(--muted)}
+.badge.fin::before{display:none}
+.mb{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin:18px 0 14px;text-align:center}
+.tm{font-size:17px;font-weight:700}
+.sc{min-width:120px}
+.sc .n{display:flex;align-items:center;justify-content:center;gap:10px;font-size:44px;line-height:1;font-weight:800;letter-spacing:-1px}
+.sc .n i{font-style:normal;color:var(--muted);font-weight:600}
+.sc .n b.flash{animation:fl 1.4s ease-out}
+.tmr{margin-top:8px;font-size:14px;font-weight:800;color:var(--purple);font-variant-numeric:tabular-nums}
+.ev{min-height:18px;margin-top:4px;font-size:12px;font-weight:800;color:var(--red-l)}
+.mf{display:flex;align-items:center;gap:20px;border-top:1px solid var(--line);padding-top:12px}
+.ms{margin-top:14px;padding-top:6px}
+.sr{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:10px;margin:12px 0}
+.sr b{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
+.sr .av{text-align:right}
+.sr .lb{display:block;text-align:center;font-size:12px;color:var(--muted);font-weight:600;margin-bottom:5px}
+.sr .bar{display:flex;gap:3px;height:6px}
+.sr .bar i{display:block;height:100%;border-radius:3px;transition:width .5s}
+.sr .bh{background:var(--teal)}.sr .ba{background:var(--red)}
+@keyframes pl{50%{opacity:.25}}
+@keyframes fl{0%{color:#fff;text-shadow:0 0 24px #FF4D5A,0 0 48px #7C4DFF;transform:scale(1.25)}100%{text-shadow:none;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.badge.live::before,.sc .n b.flash{animation:none}.sr .bar i{transition:none}}
+@media(max-width:900px){.mgrid{grid-template-columns:1fr}}
+
+.mc[data-ev],.row[data-ev]{cursor:pointer;transition:border-color .15s}
+.mc[data-ev]:hover,.row[data-ev]:hover{border-color:var(--teal)}
+.evh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.evt{margin:0 0 28px;font-size:clamp(28px,4vw,44px);line-height:1.08;font-weight:800;letter-spacing:-1.2px}
+.evgrid{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:start}
+.pnl{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;margin-bottom:20px}
+.pnl h2{margin:0 0 16px;font-size:20px;font-weight:800;letter-spacing:-.4px}
+.mup{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center;text-align:center}
+.av2{width:76px;height:76px;border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;background:var(--chip);border:2px solid var(--teal);color:var(--purple)}
+.mup > div:last-child .av2{background:#2A0F16;border-color:var(--red);color:var(--red-l)}
+.mup .nm{font-size:20px;font-weight:800}
+.mup .sb2{font-size:13px;color:var(--muted);font-weight:500}
+.mid2{min-width:130px}
+.vs{font-size:40px;font-weight:800;letter-spacing:-1px;color:var(--muted)}
+.ctime{margin-top:6px;font-size:22px;font-weight:800;color:var(--purple)}
+.bigs{display:flex;align-items:center;justify-content:center;gap:12px;font-size:56px;line-height:1;font-weight:800;letter-spacing:-2px}
+.bigs i{font-style:normal;color:var(--muted);font-weight:600}
+.bigs.res{font-size:28px;letter-spacing:-.5px;color:var(--red-l)}
+.plist{list-style:none;margin:0;padding:0}
+.plist li{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.plist li:last-child{border-bottom:0}
+.plist .av2{width:44px;height:44px;margin:0;font-size:18px;flex:none}
+.plist b{display:block;font-size:16px}
+.plist span{font-size:13px;color:var(--muted)}
+.irow{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.irow:last-of-type{border-bottom:0}
+.irow dt{color:var(--muted);font-weight:500}
+.irow dd{margin:0;font-weight:700;text-align:right}
+.evinfo{margin:0}
+.strm p{margin:0 0 16px;color:var(--muted);font-size:14px}
+.strm .src{display:block;margin-bottom:16px;padding:12px 14px;border-radius:12px;background:var(--chip);color:var(--purple);font-weight:700;font-size:14px}
+.strm .btn{width:100%;height:50px;margin-bottom:10px}
+.empty2{color:var(--muted);font-size:15px;text-align:center;padding:12px 0}
+@media(max-width:900px){.evgrid{grid-template-columns:1fr}.mup{grid-template-columns:1fr}.mid2{order:-1}}
+
+/* New SportWorld modules */
+.new-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.new-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.new-card h3{margin:8px 0 6px;font-size:18px}
+.new-card p{margin:0;color:var(--muted);font-size:14px}
+.new-meta{font-size:12px;color:var(--purple);font-weight:800;text-transform:uppercase;letter-spacing:.5px}
+.new-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.fav-btn{border:1px solid var(--line);border-radius:11px;background:#17131f;color:var(--ink);padding:9px 12px;font-weight:800}
+.fav-btn.active{background:var(--chip);border-color:var(--purple);color:var(--purple)}
+.fav-layout{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.fav-panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.fav-panel h3{margin:0 0 14px}
+.fav-list{display:flex;flex-direction:column;gap:10px}
+.fav-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border-radius:12px;background:#15121c}
+.fav-item span{font-weight:700}
+.fav-item small{display:block;color:var(--muted);font-weight:500}
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.news-card{overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:18px}
+.news-art{height:105px;display:flex;align-items:center;justify-content:center;font-size:40px;background:linear-gradient(135deg,#24133d,#361019)}
+.news-body{padding:18px}
+.news-body h3{font-size:17px;line-height:1.35;margin:8px 0}
+.news-body p{color:var(--muted);font-size:13px;margin:0}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px}
+.standings{width:100%;border-collapse:collapse;min-width:440px;background:var(--card)}
+.standings th,.standings td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line);font-size:14px}
+.standings th{color:var(--muted);font-size:12px;text-transform:uppercase}
+.standings tr:last-child td{border-bottom:0}
+.standings td:first-child{font-weight:800;color:var(--purple);width:42px}
+.table-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.table-tab{padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:800}
+.table-tab.on{background:var(--teal);border-color:var(--teal)}
+.athlete-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.athlete{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;text-align:center}
+.athlete-avatar{width:76px;height:76px;border-radius:50%;margin:0 auto 12px;background:var(--chip);border:2px solid var(--teal);display:flex;align-items:center;justify-content:center;font-size:30px}
+.athlete h3{margin:0 0 4px}
+.athlete p{margin:0;color:var(--muted);font-size:13px}
+.profile-detail{margin-top:16px;padding:18px;border-radius:16px;background:var(--chip);text-align:left}
+.profile-detail p{margin:6px 0}
+.section-note{font-size:13px;color:var(--muted);margin-top:12px}
+.catalog-sources a{color:var(--purple);text-decoration:underline;text-underline-offset:2px}
+.personal-feed{margin-top:18px}
+@media(max-width:900px){.new-grid,.news-grid{grid-template-columns:1fr 1fr}.fav-layout{grid-template-columns:1fr}.athlete-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.new-grid,.news-grid,.athlete-grid{grid-template-columns:1fr}}
+
+
+/* Real sports directory */
+.catalog-tools{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 18px}
+.catalog-tools input,.catalog-tools select{min-height:46px;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:0 14px;font:600 14px Manrope,sans-serif}
+.catalog-tools input{flex:1;min-width:220px}
+.catalog-tools select{min-width:190px}
+.catalog-count{color:var(--muted);font-size:13px;margin:0 0 14px}
+.catalog-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.catalog-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}
+.catalog-card .catalog-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.catalog-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:var(--chip);font-size:20px;flex:none}
+.catalog-card h3{font-size:15px;line-height:1.3;margin:0 0 6px;overflow-wrap:anywhere}
+.catalog-card p{font-size:12px;line-height:1.45;color:var(--muted);margin:0 0 12px}
+.catalog-card .fav-btn{width:100%;font-size:12px}
+@media(max-width:900px){.catalog-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.catalog-grid{grid-template-columns:1fr 1fr}.catalog-tools select{width:100%}.catalog-card{padding:13px}}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-fb" viewBox="0 0 64 64"><circle vector-effect="non-scaling-stroke" cx="32" cy="32" r="28"/><path vector-effect="non-scaling-stroke" d="M32 20l10 7-4 12H26l-4-12z"/><path vector-effect="non-scaling-stroke" d="M32 20V4M42 27l16-5M38 39l9 14M26 39l-9 14M22 27L6 22"/></symbol>
+<symbol id="i-bb" viewBox="0 0 64 64"><circle vector-effect="non-scaling-stroke" cx="32" cy="32" r="28"/><path vector-effect="non-scaling-stroke" d="M4 32h56M32 4v56M10 12c14 10 14 30 0 40M54 12c-14 10-14 30 0 40"/></symbol>
+<symbol id="i-bat" viewBox="0 0 120 24"><path vector-effect="non-scaling-stroke" d="M3 10C3 8 4 7 6 7.2L24 9C58 6 92 4 108 4c8 0 11 4 11 8s-3 8-11 8C92 20 58 18 24 15L6 16.8C4 17 3 16 3 14z"/><path vector-effect="non-scaling-stroke" d="M24 9v6M96 6c3 3 3 9 0 12"/></symbol>
+<symbol id="i-b1" viewBox="0 0 160 64"><rect vector-effect="non-scaling-stroke" x="4" y="22" width="152" height="20" rx="6"/><rect vector-effect="non-scaling-stroke" x="20" y="16" width="18" height="32" rx="4"/><rect vector-effect="non-scaling-stroke" x="122" y="16" width="18" height="32" rx="4"/><polygon vector-effect="non-scaling-stroke" points="80,4 100,12 108,32 100,52 80,60 60,52 52,32 60,12"/><circle vector-effect="non-scaling-stroke" cx="80" cy="32" r="14"/><path vector-effect="non-scaling-stroke" d="M80 25l2 5 5 .4-4 3.4 1.300 5-4.300-2.800L75.700 39l1.300-5-4-3.400 5-.4z"/></symbol>
+<symbol id="i-b2" viewBox="0 0 160 64"><rect vector-effect="non-scaling-stroke" x="4" y="22" width="152" height="20" rx="6"/><circle vector-effect="non-scaling-stroke" cx="34" cy="32" r="13"/><circle vector-effect="non-scaling-stroke" cx="126" cy="32" r="13"/><circle vector-effect="non-scaling-stroke" cx="80" cy="32" r="29"/><circle vector-effect="non-scaling-stroke" cx="80" cy="32" r="20"/><circle vector-effect="non-scaling-stroke" cx="80" cy="32" r="8"/><path vector-effect="non-scaling-stroke" d="M8 32h12M140 32h12" stroke-dasharray="3 4"/></symbol>
+</defs></svg>
+<div class="bgdeco" aria-hidden="true">
+<svg class="p" style="top:3%;left:4%;width:110px;height:110px;transform:rotate(-12deg)"><use href="#i-fb"/></svg>
+<svg class="r" style="top:5%;right:5%;width:300px;height:120px;transform:rotate(8deg)"><use href="#i-b1"/></svg>
+<svg class="r" style="top:21%;right:31%;width:90px;height:90px;transform:rotate(15deg)"><use href="#i-bb"/></svg>
+<svg class="p" style="top:17%;left:8%;width:240px;height:48px;transform:rotate(-35deg)"><use href="#i-bat"/></svg>
+<svg class="p" style="top:36%;left:3%;width:120px;height:120px;transform:rotate(-10deg)"><use href="#i-bb"/></svg>
+<svg class="p" style="top:40%;right:3%;width:320px;height:128px;transform:rotate(-10deg)"><use href="#i-b2"/></svg>
+<svg class="r" style="top:52%;right:18%;width:100px;height:100px;transform:rotate(20deg)"><use href="#i-fb"/></svg>
+<svg class="r" style="top:56%;left:10%;width:260px;height:52px;transform:rotate(28deg)"><use href="#i-bat"/></svg>
+<svg class="p" style="top:68%;left:4%;width:290px;height:116px;transform:rotate(-8deg)"><use href="#i-b1"/></svg>
+<svg class="p" style="top:72%;right:8%;width:130px;height:130px;transform:rotate(12deg)"><use href="#i-bb"/></svg>
+<svg class="r" style="top:84%;left:40%;width:100px;height:100px;transform:rotate(-18deg)"><use href="#i-fb"/></svg>
+<svg class="p" style="top:88%;right:12%;width:230px;height:46px;transform:rotate(-25deg)"><use href="#i-bat"/></svg>
+<svg class="r" style="top:93%;left:8%;width:260px;height:104px;transform:rotate(6deg)"><use href="#i-b2"/></svg>
+</div>
+
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="SportWorld"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6c3.5 3.5 3.5 9.3 0 12.8M18.4 5.6c-3.5 3.5-3.5 9.3 0 12.8"/></svg></i><b>SportWorld</b></a>
+    <nav class="main" aria-label="Основная навигация">
+      <a href="#sports">Виды спорта</a>
+      <a href="#live-scores">Live</a>
+      <a href="#schedule">Расписание</a>
+      <a href="#results">Результаты</a>
+      <a href="#favorites">Избранное</a>
+      <a href="#news">Новости</a>
+      <a href="#tables">Таблицы</a>
+      <a href="#athletes">Спортсмены</a>
+      <a href="#directory">Каталог</a>
+      <a href="#how">Как это работает</a>
+      <a href="#" data-view="feedback">Обратная связь</a>
+    </nav>
+    <a class="btn p" href="#" data-toast="Переход на экран входа">Войти</a>
+  </div>
+</header>
+
+<main id="top" data-v="home">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <h1>Весь спорт мира <em>в одном месте</em></h1>
+        <p>Расписание, результаты и ссылки на официальные бесплатные трансляции и записи: WWE, UFC, Формула 1, футбол, баскетбол и не только. Бесплатно и без регистрации.</p>
+        <div class="cta">
+          <a class="btn p" href="#schedule">Смотреть расписание</a>
+          <a class="btn s" href="#sports">Выбрать вид спорта</a>
+        </div>
+      </div>
+      <div class="live" aria-label="Сейчас в эфире">
+        <span class="badge">LIVE</span>
+        <h2>Команда А — Команда Б</h2>
+        <p>Футбол · Лига [название]<br>Официальная бесплатная трансляция</p>
+        <button class="btn c" type="button" data-watch="live">Смотреть сейчас</button> <a class="btn s" href="#" data-ev="m1" style="height:44px;margin-left:8px;color:#fff;border-color:#fff">О матче</a>
+      </div>
+    </div>
+
+    <section class="blk" id="live-scores" style="padding-top:24px">
+      <div class="sh" style="margin-bottom:8px"><h2>Live-результаты</h2></div>
+      <div class="lvbar">
+        <span class="note2">Счёт, таймер и статистика обновляются автоматически. Демо-симуляция: данные вымышленные, 1 секунда = 1 минута матча.</span>
+        <button class="sm" id="lv-pause" type="button" aria-pressed="false">Пауза</button>
+        <button class="sm" id="lv-reset" type="button">Начать заново</button>
+      </div>
+      <div class="mgrid" id="lv-grid"></div>
+      <div class="vh" id="lv-sr" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="blk" id="sports" style="padding-top:24px">
+      <div class="sh"><h2>Виды спорта</h2></div>
+      <div class="sport-grid">
+        <a class="sport" href="#schedule" data-f="wwe"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0zM17 5h3v2a3 3 0 01-3 3M7 5H4v2a3 3 0 003 3"/></svg></div><b>WWE</b><span>Шоу и события</span></a>
+        <a class="sport" href="#schedule" data-f="ufc"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V6a2 2 0 014 0v4m0-1V4a2 2 0 014 0v6m0-3a2 2 0 014 0v7a7 7 0 01-7 7h-1a7 7 0 01-6-3l-3-5a2 2 0 013-2l2 2"/></svg></div><b>UFC</b><span>Бои и карды</span></a>
+        <a class="sport" href="#schedule" data-f="f1"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22V3M5 4h13l-2 4 2 4H5"/></svg></div><b>Формула 1</b><span>Гонки и квалификации</span></a>
+        <a class="sport" href="#schedule" data-f="football"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8l4 3-1.5 5h-5L8 11z"/></svg></div><b>Футбол</b><span>Лиги и турниры</span></a>
+        <a class="sport" href="#schedule" data-f="basket"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.6 5.6c3.5 3.5 3.5 9.3 0 12.8M18.4 5.6c-3.5 3.5-3.5 9.3 0 12.8"/></svg></div><b>Баскетбол</b><span>Лиги и матчи</span></a>
+      </div>
+    </section>
+
+    <section class="blk" id="schedule">
+      <div class="sh"><h2>Расписание</h2><a href="#" data-toast="Полное расписание (экран пока не нарисован)">Всё расписание</a></div>
+      <div class="cats" role="group" aria-label="Фильтр по виду спорта">
+        <button class="cat on" type="button" data-c="all">Все</button>
+        <button class="cat" type="button" data-c="wwe">WWE</button>
+        <button class="cat" type="button" data-c="ufc">UFC</button>
+        <button class="cat" type="button" data-c="f1">Формула 1</button>
+        <button class="cat" type="button" data-c="football">Футбол</button>
+        <button class="cat" type="button" data-c="basket">Баскетбол</button>
+      </div>
+      <div class="two" style="margin-top:20px">
+        <div>
+          <div class="row" data-ev="s1" data-s="football"><div class="time">19:00</div><div class="t"><b>Команда А — Команда Б</b><span>Лига [название]</span></div><span class="tag">Футбол</span><button class="lnk" type="button" data-watch="soon">Смотреть</button></div>
+          <div class="row" data-ev="s2" data-s="ufc"><div class="time">21:30</div><div class="t"><b>Участник 1 — Участник 2</b><span>Главный бой</span></div><span class="tag">UFC</span><button class="lnk" type="button" data-watch="soon">Смотреть</button></div>
+          <div class="row" data-ev="s3" data-s="f1"><div class="time">22:00</div><div class="t"><b>Гран-при [название]</b><span>Гонка</span></div><span class="tag">Ф1</span><button class="lnk" type="button" data-watch="soon">Смотреть</button></div>
+          <div class="row" data-ev="s4" data-s="wwe"><div class="time">03:00</div><div class="t"><b>Событие [название]</b><span>Шоу</span></div><span class="tag">WWE</span><button class="lnk" type="button" data-watch="soon">Смотреть</button></div>
+          <div class="row" data-ev="s5" data-s="basket"><div class="time">04:30</div><div class="t"><b>Команда В — Команда Г</b><span>Лига [название]</span></div><span class="tag">Баскетбол</span><button class="lnk" type="button" data-watch="soon">Смотреть</button></div>
+          <div class="empty" id="empty">В этой категории пока нет событий</div>
+        </div>
+        <div id="results">
+          <div class="sh" style="margin-bottom:12px"><h2 style="font-size:22px">Результаты</h2></div>
+          <div class="row" data-ev="r1" data-s="football"><div class="t"><b>Команда А · Команда Б</b><span>Футбол</span></div><div class="score">2 : 1</div><button class="lnk" type="button" data-watch="rec">Запись</button></div>
+          <div class="row" data-ev="r2" data-s="basket"><div class="t"><b>Команда В · Команда Г</b><span>Баскетбол</span></div><div class="score">98 : 94</div><button class="lnk" type="button" data-watch="rec">Запись</button></div>
+          <div class="row" data-ev="r3" data-s="ufc"><div class="t"><b>Участник 1 · Участник 2</b><span>UFC</span></div><div class="score">Победа</div><button class="lnk" type="button" data-watch="rec">Запись</button></div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="blk" id="favorites">
+      <div class="sh"><h2>Избранное</h2><span class="new-meta">Персональный раздел</span></div>
+      <p class="section-note">Сохраняйте команды, спортсменов и турниры. Данные избранного хранятся в этом браузере.</p>
+      <div class="fav-layout">
+        <div class="fav-panel">
+          <h3>Добавить в избранное</h3>
+          <div class="new-grid" style="grid-template-columns:1fr 1fr">
+            <div class="new-card"><div class="new-meta">Команда</div><h3>Real Madrid</h3><p>Футбол · Испания</p><button class="fav-btn" data-fav="team:Real Madrid">☆ Добавить</button></div>
+            <div class="new-card"><div class="new-meta">Команда</div><h3>Los Angeles Lakers</h3><p>Баскетбол · NBA</p><button class="fav-btn" data-fav="team:Los Angeles Lakers">☆ Добавить</button></div>
+            <div class="new-card"><div class="new-meta">Спортсмен</div><h3>Randy Orton</h3><p>WWE · Рестлинг</p><button class="fav-btn" data-fav="athlete:Randy Orton">☆ Добавить</button></div>
+            <div class="new-card"><div class="new-meta">Турнир</div><h3>UEFA Champions League</h3><p>Футбол · Европа</p><button class="fav-btn" data-fav="tournament:UEFA Champions League">☆ Добавить</button></div>
+          </div>
+        </div>
+        <div class="fav-panel">
+          <h3>Мои сохранения</h3>
+          <div class="fav-list" id="favorite-list"><p class="empty2">Пока ничего не добавлено.</p></div>
+          <div class="personal-feed">
+            <h3>Персональная лента</h3>
+            <div id="personal-feed" class="fav-list"><p class="empty2">Добавьте интересы в избранное, чтобы собрать свою ленту.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="blk" id="directory">
+      <div class="sh"><h2>Каталог команд и спортсменов</h2><span class="new-meta">Сверено 01.12.2026 · сезоны 2026/27 и 2026</span></div>
+      <p class="section-note">Ищите клубы, команды, рестлеров, бойцов UFC и пилотов Формулы 1. Нажмите «В избранное», чтобы добавить объект в персональную ленту.</p>
+      <div class="catalog-tools">
+        <input id="catalog-search" type="search" placeholder="Поиск команды или спортсмена..." aria-label="Поиск по каталогу">
+        <select id="catalog-filter" aria-label="Фильтр по виду спорта">
+          <option value="all">Все виды спорта</option>
+          <option value="football">Футбол</option>
+          <option value="nba">Баскетбол · NBA</option>
+          <option value="wwe">Рестлинг · WWE</option>
+          <option value="ufc">Бои · UFC</option>
+          <option value="f1">Формула 1</option>
+        </select>
+      </div>
+      <p class="catalog-count" id="catalog-count" aria-live="polite"></p>
+      <p class="section-note catalog-sources">Проверено: 01.12.2026. Официальные источники: <a href="https://www.premierleague.com/en/news/4673099/the-202627-premier-league-season-officially-starts/" target="_blank" rel="noopener noreferrer">Premier League 2026/27</a> · <a href="https://www.laliga.com/en-ES/laliga-easports/clubs" target="_blank" rel="noopener noreferrer">LALIGA 2026/27</a> · <a href="https://www.nba.com/teams" target="_blank" rel="noopener noreferrer">NBA</a> · <a href="https://www.wwe.com/superstars" target="_blank" rel="noopener noreferrer">WWE Superstars</a> · <a href="https://www.ufc.com/rankings" target="_blank" rel="noopener noreferrer">UFC Rankings</a> · <a href="https://www.formula1.com/en/teams" target="_blank" rel="noopener noreferrer">Formula 1</a>. Подборки WWE и UFC остаются выборочными; каталог NBA включает все 30 команд, а F1 — все 11 команд и 22 пилота сезона 2026.</p>
+      <div class="catalog-grid" id="catalog-grid"></div>
+    </section>
+
+    <section class="blk" id="news">
+      <div class="sh"><h2>Спортивные новости</h2><span class="new-meta">Новостная витрина · демо</span></div>
+      <div class="news-grid">
+        <article class="news-card"><div class="news-art">🤼</div><div class="news-body"><span class="new-meta">WWE</span><h3>Главные сюжеты и анонсы рестлинг-шоу</h3><p>Раздел для новостей WWE, результатов шоу и объявленных матчей.</p></div></article>
+        <article class="news-card"><div class="news-art">🥊</div><div class="news-body"><span class="new-meta">UFC</span><h3>Карды турниров и новости бойцов</h3><p>Анонсы поединков, результаты и изменения в кардах.</p></div></article>
+        <article class="news-card"><div class="news-art">⚽</div><div class="news-body"><span class="new-meta">Футбол</span><h3>Трансферный центр</h3><p>Слухи, подтверждённые переходы и комментарии клубов.</p></div></article>
+        <article class="news-card"><div class="news-art">🏎️</div><div class="news-body"><span class="new-meta">Формула 1</span><h3>Новости паддока и гоночных уик-эндов</h3><p>Квалификации, составы команд и ключевые события этапов.</p></div></article>
+        <article class="news-card"><div class="news-art">🏀</div><div class="news-body"><span class="new-meta">Баскетбол</span><h3>NBA: матчи, обмены и выступления игроков</h3><p>Материалы о командах, статистике и важных событиях лиги.</p></div></article>
+        <article class="news-card"><div class="news-art">🌍</div><div class="news-body"><span class="new-meta">Все виды спорта</span><h3>Последние спортивные события</h3><p>Общий поток обновлений из разных спортивных дисциплин.</p></div></article>
+      </div>
+      <p class="section-note">Карточки новостей пока демонстрационные и не обновляются автоматически.</p>
+    </section>
+
+    <section class="blk" id="tables">
+      <div class="sh"><h2>Турнирные таблицы</h2><span class="new-meta">Примеры интерфейса</span></div>
+      <div class="table-tabs" role="tablist" aria-label="Выбор таблицы">
+        <button class="table-tab on" data-table="epl">АПЛ</button>
+        <button class="table-tab" data-table="laliga">Ла Лига</button>
+        <button class="table-tab" data-table="ucl">Лига чемпионов</button>
+        <button class="table-tab" data-table="nba">NBA</button>
+      </div>
+      <div class="table-wrap"><table class="standings"><thead id="standing-head"></thead><tbody id="standing-body"></tbody></table></div>
+      <p class="section-note">Названия клубов реальные, но места и показатели в таблицах демонстрационные. Для актуальных очков и статистики нужен спортивный API.</p>
+    </section>
+
+    <section class="blk" id="athletes">
+      <div class="sh"><h2>Профили спортсменов</h2><span class="new-meta">Карточки и статистика</span></div>
+      <div class="athlete-grid">
+        <article class="athlete"><div class="athlete-avatar">🐍</div><h3>Randy Orton</h3><p>WWE · Рестлинг</p><button class="fav-btn" data-profile="orton">Открыть профиль</button><div class="profile-detail" id="profile-orton" hidden><b>Профиль</b><p>Американский рестлер, известный выступлениями в WWE.</p><p><b>Организация:</b> WWE</p><p><b>Разделы:</b> выступления, достижения, статистика.</p><button class="fav-btn" data-fav="athlete:Randy Orton">☆ В избранное</button></div></article>
+        <article class="athlete"><div class="athlete-avatar">🏎️</div><h3>Max Verstappen</h3><p>Формула 1 · Red Bull</p><button class="fav-btn" data-profile="verstappen">Открыть профиль</button><div class="profile-detail" id="profile-verstappen" hidden><b>Профиль</b><p>Гонщик Формулы 1.</p><p><b>Команда:</b> Red Bull Racing</p><p><b>Разделы:</b> гонки, результаты, достижения.</p><button class="fav-btn" data-fav="athlete:Max Verstappen">☆ В избранное</button></div></article>
+        <article class="athlete"><div class="athlete-avatar">⚽</div><h3>Kylian Mbappé</h3><p>Футбол · Real Madrid</p><button class="fav-btn" data-profile="mbappe">Открыть профиль</button><div class="profile-detail" id="profile-mbappe" hidden><b>Профиль</b><p>Французский футболист.</p><p><b>Клуб:</b> Real Madrid</p><p><b>Разделы:</b> матчи, голы, достижения.</p><button class="fav-btn" data-fav="athlete:Kylian Mbappé">☆ В избранное</button></div></article>
+        <article class="athlete"><div class="athlete-avatar">🏀</div><h3>LeBron James</h3><p>Баскетбол · NBA</p><button class="fav-btn" data-profile="lebron">Открыть профиль</button><div class="profile-detail" id="profile-lebron" hidden><b>Профиль</b><p>Американский баскетболист.</p><p><b>Команда:</b> Los Angeles Lakers</p><p><b>Разделы:</b> матчи, статистика, достижения.</p><button class="fav-btn" data-fav="athlete:LeBron James">☆ В избранное</button></div></article>
+      </div>
+      <p class="section-note">Профили — демонстрационные заготовки. Фотографии, биографии и актуальная статистика подключаются из проверенного источника данных.</p>
+    </section>
+
+    <section class="blk" id="how">
+      <div class="sh"><h2>Как это работает</h2></div>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><b>Выберите спорт</b><p>Отметьте виды спорта и события, которые вам интересны.</p></div>
+        <div class="step"><div class="n">2</div><b>Смотрите расписание</b><p>Время начала, результаты и всё важное собрано на одной странице.</p></div>
+        <div class="step"><div class="n">3</div><b>Переходите к трансляции</b><p>Мы даём ссылки только на официальные бесплатные трансляции и записи.</p></div>
+      </div>
+    </section>
+
+    <div class="banner">
+      <div><h2>Спорт — это жизнь</h2><p>Создайте аккаунт, чтобы сохранять избранное и настроить уведомления.</p></div>
+      <a class="btn" href="#" data-toast="Переход на регистрацию">Создать аккаунт</a>
+    </div>
+  </div>
+</main>
+
+
+<main data-v="feedback" hidden>
+  <div class="wrap fbp">
+    <div>
+      <h1>Помогите сделать <em>SportWorld</em> лучше</h1>
+      <p class="lead">Расскажите, что удобно, что мешает и каких видов спорта вам не хватает.</p>
+      <div class="why">
+        <div><i class="rd">!</i><span><b>Нашли ошибку?</b>Опишите, что произошло, и приложите скриншот.</span></div>
+        <div><i class="pu">+</i><span><b>Есть идея?</b>Предложите функцию, которая нужна вам.</span></div>
+        <div><i class="rd">⚑</i><span><b>Нет вашего спорта?</b>Напишите, какой вид спорта добавить.</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <label>О чём вы пишете</label>
+      <div class="fchips" id="fchips" role="group" aria-label="Тема обращения">
+        <button class="fchip on" type="button">Ошибка</button>
+        <button class="fchip" type="button">Идея</button>
+        <button class="fchip" type="button">Добавить спорт</button>
+        <button class="fchip" type="button">Другое</button>
+      </div>
+      <label for="fb-msg">Сообщение</label>
+      <textarea id="fb-msg" maxlength="500" placeholder="Опишите, что произошло или что хотите предложить"></textarea>
+      <div class="cnt"><span class="e" id="fb-err"></span><span id="fb-cnt">0 / 500</span></div>
+      <label for="fb-mail">Email для ответа (необязательно)</label>
+      <input id="fb-mail" type="email" placeholder="name@example.com" style="margin-bottom:20px">
+      <input id="fb-file" type="file" accept="image/*" hidden>
+      <button class="attach" id="fb-attach" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11l-9 9a5 5 0 01-7-7l9-9a3.5 3.5 0 015 5l-9 9a2 2 0 01-3-3l8-8"/></svg><span id="fb-attach-t">Прикрепить скриншот</span></button>
+      <div class="note">Ваши сообщения остаются конфиденциальными. Мы никому не покажем, что вы писали.</div>
+      <button class="btn p" id="fb-send" type="button">Отправить</button>
+    </div>
+  </div>
+</main>
+
+<main data-v="sent" hidden>
+  <div class="wrap sentp">
+    <div class="ok"><svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#A98BFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h1>Спасибо!</h1>
+    <p>Мы получили ваше сообщение и прочитаем его. Если вы оставили email, ответим туда.</p>
+    <div class="cta">
+      <a class="btn p" href="#" data-view="home" style="height:52px;padding:0 28px;font-size:16px">На главную</a>
+      <a class="btn s" href="#" data-view="feedback" data-reset="1" style="height:52px;padding:0 28px;font-size:16px">Написать ещё</a>
+    </div>
+  </div>
+</main>
+
+<main data-v="watch" hidden>
+  <div class="wrap wp">
+    <a class="back" href="#" data-view="home"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Назад к расписанию</a>
+    <div class="wgrid">
+      <div>
+        <div class="player" role="img" aria-label="Экран трансляции (макет)">
+          <span class="badge" id="w-badge">LIVE</span>
+          <button class="play" type="button" aria-label="Воспроизвести (макет)"><svg width="38" height="38" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+          <div class="pcap" id="w-cap">Прямой эфир · макет экрана, без видео</div>
+        </div>
+        <div class="winfo">
+          <h1 id="w-title">Команда А — Команда Б</h1>
+          <div class="meta"><span id="w-sub">Футбол · Лига [название]</span><span class="score-l" id="w-score"></span></div>
+          <div class="srcbox">
+            <p><b>Официальная бесплатная трансляция</b>SportWorld не показывает видео сам: просмотр откроется на сайте правообладателя.</p>
+            <a class="btn c" href="#" data-toast="Переход на сайт правообладателя (демо)" style="height:52px;padding:0 24px;flex:none">Открыть на сайте</a>
+          </div>
+        </div>
+      </div>
+      <aside class="side">
+        <h2>Ещё сегодня</h2>
+        <div class="row"><div class="time">21:30</div><div class="t"><b>Участник 1 — Участник 2</b><span>UFC · Главный бой</span></div><button class="lnk" type="button" data-watch="soon">Смотреть</button></div>
+        <div class="row"><div class="time">22:00</div><div class="t"><b>Гран-при [название]</b><span>Формула 1 · Гонка</span></div><button class="lnk" type="button" data-watch="soon">Смотреть</button></div>
+        <div class="row"><div class="time">04:30</div><div class="t"><b>Команда В — Команда Г</b><span>Баскетбол · Лига [название]</span></div><button class="lnk" type="button" data-watch="soon">Смотреть</button></div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<main data-v="event" hidden>
+  <div class="wrap wp">
+    <a class="back" href="#" data-view="home"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Назад</a>
+    <div id="ev-root"></div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© SportWorld. Бесплатная спортивная платформа.<div class="demo">Демо-данные для прототипа: события и счета вымышленные.</div></div>
+    <div>Мы публикуем только ссылки на официальные трансляции. · <a href="#" data-view="feedback" style="color:var(--purple);font-weight:700">Обратная связь</a></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  var tt,toast=document.getElementById('toast');
+  function say(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('show')},2400)}
+  document.querySelectorAll('[data-toast]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();say(b.getAttribute('data-toast'))})});
+  function filter(k){
+    var n=0;
+    document.querySelectorAll('.cat').forEach(function(c){c.classList.toggle('on',c.getAttribute('data-c')===k)});
+    document.querySelectorAll('#schedule [data-s]').forEach(function(r){
+      var ok=k==='all'||r.getAttribute('data-s')===k;r.style.display=ok?'':'none';if(ok)n++;
+    });
+    document.getElementById('empty').style.display=n?'none':'block';
+  }
+  document.querySelectorAll('.cat').forEach(function(c){c.addEventListener('click',function(){filter(c.getAttribute('data-c'))})});
+  document.querySelectorAll('.sport').forEach(function(s){s.addEventListener('click',function(){filter(s.getAttribute('data-f'))})});
+
+  function view(v){
+    document.querySelectorAll('main[data-v]').forEach(function(m){m.hidden=m.getAttribute('data-v')!==v});
+    window.scrollTo(0,0);
+  }
+  function resetFb(){
+    document.getElementById('fb-msg').value='';document.getElementById('fb-mail').value='';
+    document.getElementById('fb-file').value='';document.getElementById('fb-cnt').textContent='0 / 500';
+    document.getElementById('fb-attach-t').textContent='Прикрепить скриншот';
+    document.getElementById('fb-err').textContent='';document.getElementById('fb-msg').classList.remove('err');
+    document.querySelectorAll('.fchip').forEach(function(c,i){c.classList.toggle('on',i===0)});
+  }
+  document.querySelectorAll('[data-view]').forEach(function(a){a.addEventListener('click',function(e){
+    e.preventDefault();if(a.hasAttribute('data-reset'))resetFb();view(a.getAttribute('data-view'));
+  })});
+  document.querySelectorAll('a[href^="#"]:not([data-view]):not([data-toast])').forEach(function(a){a.addEventListener('click',function(){
+    if(document.querySelector('main[data-v="home"]').hidden)view('home');
+  })});
+  document.querySelector('.logo').addEventListener('click',function(){view('home')});
+  document.querySelectorAll('.fchip').forEach(function(c){c.addEventListener('click',function(){
+    document.querySelectorAll('.fchip').forEach(function(x){x.classList.toggle('on',x===c)});
+  })});
+  var msg=document.getElementById('fb-msg');
+  msg.addEventListener('input',function(){document.getElementById('fb-cnt').textContent=msg.value.length+' / 500'});
+  document.getElementById('fb-attach').addEventListener('click',function(){document.getElementById('fb-file').click()});
+  document.getElementById('fb-file').addEventListener('change',function(){
+    document.getElementById('fb-attach-t').textContent=this.files&&this.files[0]?this.files[0].name:'Прикрепить скриншот';
+  });
+  document.getElementById('fb-send').addEventListener('click',function(){
+    var bad=!msg.value.trim();
+    msg.classList.toggle('err',bad);
+    document.getElementById('fb-err').textContent=bad?'Напишите сообщение':'';
+    if(!bad)view('sent');
+  });
+
+
+  /* Live-результаты (демо-симуляция) */
+  var FR=[['pos','Владение мячом',1],['shots','Удары'],['on','Удары в створ'],['cor','Угловые'],['yc','Жёлтые карточки']];
+  var BR=[['fg','Реализация бросков',1],['reb','Подборы'],['ast','Передачи'],['to','Потери']];
+  function seed(){return [
+    {id:'m1',sp:'football',lg:'Лига [название]',n:['Команда А','Команда Б'],sc:[1,1],st:'live',min:67,brk:0,stats:{pos:[54,46],shots:[9,7],on:[4,3],cor:[5,3],yc:[1,2]},evT:0,evTxt:''},
+    {id:'m2',sp:'basket',lg:'Лига [название]',n:['Команда В','Команда Г'],sc:[52,49],st:'live',q:3,clock:330,brk:0,stats:{fg:[47,44],reb:[18,16],ast:[11,9],to:[5,7]},evT:0,evTxt:''},
+    {id:'m3',sp:'football',lg:'Лига [название]',n:['Команда Д','Команда Е'],sc:[0,0],st:'break',min:45,brk:6,stats:{pos:[48,52],shots:[5,6],on:[1,2],cor:[2,3],yc:[0,1]},evT:0,evTxt:''},
+    {id:'m4',sp:'football',lg:'Лига [название]',n:['Команда Ж','Команда З'],sc:[3,2],st:'end',min:90,brk:0,stats:{pos:[51,49],shots:[14,11],on:[7,5],cor:[6,4],yc:[2,3]},evT:0,evTxt:''}
+  ]}
+  var M=seed(),paused=false,lvG=document.getElementById('lv-grid'),lvSr=document.getElementById('lv-sr');
+  function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
+  function rnd(){return Math.random()}
+  function mmss(t){var m=Math.floor(t/60),s=t%60;return (m<10?'0':'')+m+':'+(s<10?'0':'')+s}
+  function card(m){
+    var fb=m.sp==='football',rows=(fb?FR:BR).map(function(x){
+      return '<div class="sr" data-k="'+x[0]+'"><b class="hv"></b><div><span class="lb">'+x[1]+'</span><div class="bar"><i class="bh"></i><i class="ba"></i></div></div><b class="av"></b></div>';
+    }).join('');
+    return '<article class="mc" data-ev="'+m.id+'" id="'+m.id+'" aria-label="'+m.n[0]+' — '+m.n[1]+'">'+
+      '<div class="mh"><span class="tag">'+(fb?'Футбол':'Баскетбол')+'</span><span class="lg">'+m.lg+'</span><span class="badge" data-r="bd"></span></div>'+
+      '<div class="mb"><div class="tm">'+m.n[0]+'</div><div class="sc"><div class="n"><b data-r="h"></b><i>:</i><b data-r="a"></b></div><div class="tmr" data-r="tm"></div><div class="ev" data-r="ev"></div></div><div class="tm">'+m.n[1]+'</div></div>'+
+      '<div class="mf"><button class="lnk" type="button" data-r="tg" aria-expanded="false" aria-controls="'+m.id+'-s">Статистика</button><button class="lnk" type="button" data-r="w" data-watch="live">Смотреть</button><button class="lnk" type="button" data-ev="'+m.id+'">О матче</button></div>'+
+      '<div class="ms" id="'+m.id+'-s" hidden>'+rows+'</div>'+
+      '<div hidden><div class="t"><b>'+m.n[0]+' — '+m.n[1]+'</b><span>'+(fb?'Футбол':'Баскетбол')+' · '+m.lg+'</span></div></div></article>';
+  }
+  lvG.innerHTML=M.map(card).join('');
+  function q(m,k){return document.getElementById(m.id).querySelector('[data-r="'+k+'"]')}
+  function update(m){
+    var el=document.getElementById(m.id),fb=m.sp==='football';
+    var bd=q(m,'bd');
+    bd.className='badge '+(m.st==='live'?'live':(m.st==='break'?'br':'fin'));
+    bd.textContent=m.st==='live'?'LIVE':(m.st==='break'?'Перерыв':'Завершён');
+    q(m,'h').textContent=m.sc[0];q(m,'a').textContent=m.sc[1];
+    var t;
+    if(m.st==='break')t='Перерыв';
+    else if(m.st==='end')t='Матч завершён';
+    else t=fb?(m.min+"'"):('Q'+m.q+' · '+mmss(m.clock));
+    q(m,'tm').textContent=t;
+    q(m,'ev').textContent=m.evT>0?m.evTxt:'';
+    q(m,'w').setAttribute('data-watch',m.st==='end'?'rec':'live');
+    (fb?FR:BR).forEach(function(x){
+      var row=el.querySelector('[data-k="'+x[0]+'"]'),h=m.stats[x[0]][0],a=m.stats[x[0]][1],tot=h+a;
+      var f=function(v){return x[2]?Math.round(v)+'%':v};
+      row.querySelector('.hv').textContent=f(h);row.querySelector('.av').textContent=f(a);
+      row.querySelector('.bh').style.width=(tot?h/tot*100:50)+'%';
+      row.querySelector('.ba').style.width=(tot?a/tot*100:50)+'%';
+    });
+  }
+  function flash(m,i,txt){
+    var b=q(m,i?'a':'h');b.classList.remove('flash');void b.offsetWidth;b.classList.add('flash');
+    m.evT=3;m.evTxt=txt+' · '+m.n[i];
+  }
+  function tickF(m){
+    if(m.st==='break'){m.brk--;if(m.brk<=0)m.st='live';return}
+    if(m.st!=='live')return;
+    m.min++;var s=m.stats;
+    s.pos[0]=clamp(s.pos[0]+Math.round((rnd()-.5)*3),35,65);s.pos[1]=100-s.pos[0];
+    for(var i=0;i<2;i++){
+      if(rnd()<.12){s.shots[i]++;if(rnd()<.4){s.on[i]++;if(rnd()<.28){m.sc[i]++;flash(m,i,'ГОЛ!');lvSr.textContent='Гол! '+m.n[0]+' '+m.sc[0]+':'+m.sc[1]+' '+m.n[1]+', '+m.min+'-я минута'}}}
+      if(rnd()<.05)s.cor[i]++;
+      if(rnd()<.02)s.yc[i]++;
+    }
+    if(m.min===45){m.st='break';m.brk=6}else if(m.min>=90){m.st='end'}
+  }
+  function tickB(m){
+    if(m.st==='break'){m.brk--;if(m.brk<=0)m.st='live';return}
+    if(m.st!=='live')return;
+    m.clock-=15;var s=m.stats;
+    for(var i=0;i<2;i++){
+      if(rnd()<.42){var p=rnd()<.3?3:2;m.sc[i]+=p;if(p===3)flash(m,i,'+3')}
+      if(rnd()<.3)s.reb[i]++;
+      if(rnd()<.2)s.ast[i]++;
+      if(rnd()<.12)s.to[i]++;
+      s.fg[i]=clamp(s.fg[i]+(rnd()-.5)*1.5,38,58);
+    }
+    if(m.clock<=0){
+      if(m.q===2){m.st='break';m.brk=6;m.q=3;m.clock=720}
+      else if(m.q>=4){m.st='end';m.clock=0}
+      else{m.q++;m.clock=720}
+    }
+  }
+  M.forEach(update);
+  setInterval(function(){
+    if(paused)return;
+    M.forEach(function(m){if(m.evT>0)m.evT--;(m.sp==='football'?tickF:tickB)(m);update(m)});
+  },1000);
+  lvG.addEventListener('click',function(e){
+    var b=e.target.closest('[data-r="tg"]');if(!b)return;
+    var box=document.getElementById(b.getAttribute('aria-controls')),open=box.hidden;
+    box.hidden=!open;b.setAttribute('aria-expanded',open);b.textContent=open?'Скрыть статистику':'Статистика';
+  });
+  document.getElementById('lv-pause').addEventListener('click',function(){
+    paused=!paused;this.setAttribute('aria-pressed',paused);this.textContent=paused?'Продолжить':'Пауза';
+  });
+  document.getElementById('lv-reset').addEventListener('click',function(){M=seed();M.forEach(update)});
+
+
+  /* Страница события */
+  var SPN={football:'Футбол',basket:'Баскетбол',ufc:'UFC',f1:'Формула 1',wwe:'WWE'};
+  var UR=[['ss','Значимые удары'],['td','Тейкдауны'],['sub','Попытки болевых']];
+  var TB={team:1,fight:1};
+  var EV={
+    s1:{sp:'football',ty:'team',title:'Команда А — Команда Б',tour:'Лига [название]',sides:[['Команда А','Хозяева'],['Команда Б','Гости']],off:0,time:'19:00',st:'soon'},
+    s2:{sp:'ufc',ty:'fight',title:'Главный бой',tour:'UFC · Турнир [название]',sides:[['Участник 1','Боец'],['Участник 2','Боец']],off:0,time:'21:30',st:'soon'},
+    s3:{sp:'f1',ty:'list',title:'Гран-при [название]',tour:'Чемпионат Формулы 1',list:[['Пилот 1','Команда [название]'],['Пилот 2','Команда [название]'],['Пилот 3','Команда [название]']],more:'и другие участники гонки',off:0,time:'22:00',st:'soon'},
+    s4:{sp:'wwe',ty:'list',title:'Событие [название]',tour:'WWE · Шоу',list:[['Борец 1','Матч [название]'],['Борец 2','Матч [название]'],['Борец 3','Матч [название]']],more:'и другие участники шоу',off:0,time:'03:00',st:'soon'},
+    s5:{sp:'basket',ty:'team',title:'Команда В — Команда Г',tour:'Лига [название]',sides:[['Команда В','Хозяева'],['Команда Г','Гости']],off:0,time:'04:30',st:'soon'},
+    r1:{sp:'football',ty:'team',title:'Команда А — Команда Б',tour:'Лига [название]',sides:[['Команда А','Хозяева'],['Команда Б','Гости']],off:-1,time:'20:00',st:'end',sc:[2,1],rows:FR,stats:{pos:[52,48],shots:[12,9],on:[5,4],cor:[6,3],yc:[2,1]}},
+    r2:{sp:'basket',ty:'team',title:'Команда В — Команда Г',tour:'Лига [название]',sides:[['Команда В','Хозяева'],['Команда Г','Гости']],off:-1,time:'19:30',st:'end',sc:[98,94],rows:BR,stats:{fg:[46,44],reb:[41,38],ast:[24,21],to:[11,13]}},
+    r3:{sp:'ufc',ty:'fight',title:'Главный бой',tour:'UFC · Турнир [название]',sides:[['Участник 1','Боец'],['Участник 2','Боец']],off:-1,time:'23:00',st:'end',res:'Победа: Участник 1',rows:UR,stats:{ss:[58,41],td:[2,0],sub:[1,0]}}
+  };
+  var STT={m1:'18:00',m2:'17:00',m3:'18:30',m4:'15:00'};
+  function tmrText(m){
+    if(m.st==='break')return 'Перерыв';
+    if(m.st==='end')return 'Матч завершён';
+    return m.sp==='football'?(m.min+"'"):('Q'+m.q+' · '+mmss(m.clock));
+  }
+  function getEv(id){
+    if(EV[id])return EV[id];
+    var m=M.filter(function(x){return x.id===id})[0];if(!m)return null;
+    return {sp:m.sp,ty:'team',title:m.n[0]+' — '+m.n[1],tour:m.lg,sides:[[m.n[0],'Хозяева'],[m.n[1],'Гости']],off:0,time:STT[id],st:m.st,sc:m.sc,timer:tmrText(m),rows:m.sp==='football'?FR:BR,stats:m.stats,mid:id};
+  }
+  function dateStr(off){
+    var d=new Date();d.setDate(d.getDate()+off);
+    var t=d.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+    return t.charAt(0).toUpperCase()+t.slice(1);
+  }
+  function ini(n){var w=n.split(' ');return w[w.length-1].charAt(0).toUpperCase()}
+  function stBadge(st){
+    return st==='live'?'<span class="badge live">LIVE</span>':st==='break'?'<span class="badge br">Перерыв</span>':st==='end'?'<span class="badge fin">Завершён</span>':'<span class="badge pu">Скоро</span>';
+  }
+  var evCur=null,evRoot=document.getElementById('ev-root');
+  function renderEv(){
+    var e=evCur;if(!e)return;
+    var mid='';
+    if(e.ty==='list'){
+      mid='<h2>Участники</h2><ul class="plist">'+e.list.map(function(x){return '<li><div class="av2">'+ini(x[0])+'</div><div><b>'+x[0]+'</b><span>'+x[1]+'</span></div></li>'}).join('')+'</ul><p class="empty2" style="padding-bottom:0">'+e.more+'</p>';
+    }else{
+      var center;
+      if(e.st==='soon')center='<div class="vs">VS</div><div class="ctime">'+e.time+'</div>';
+      else if(e.res)center='<div class="bigs res">'+e.res+'</div>';
+      else center='<div class="bigs"><b>'+e.sc[0]+'</b><i>:</i><b>'+e.sc[1]+'</b></div><div class="tmr">'+(e.timer||'Матч завершён')+'</div>';
+      mid='<div class="mup"><div><div class="av2">'+ini(e.sides[0][0])+'</div><div class="nm">'+e.sides[0][0]+'</div><div class="sb2">'+e.sides[0][1]+'</div></div><div class="mid2">'+center+'</div><div><div class="av2">'+ini(e.sides[1][0])+'</div><div class="nm">'+e.sides[1][0]+'</div><div class="sb2">'+e.sides[1][1]+'</div></div></div>';
+    }
+    var stats;
+    if(e.stats){
+      stats=e.rows.map(function(x){
+        var h=e.stats[x[0]][0],a=e.stats[x[0]][1],tot=h+a,f=function(v){return x[2]?Math.round(v)+'%':v};
+        return '<div class="sr"><b class="hv">'+f(h)+'</b><div><span class="lb">'+x[1]+'</span><div class="bar"><i class="bh" style="width:'+(tot?h/tot*100:50)+'%"></i><i class="ba" style="width:'+(tot?a/tot*100:50)+'%"></i></div></div><b class="av">'+f(a)+'</b></div>';
+      }).join('');
+    }else stats='<p class="empty2">Статистика появится после начала события.</p>';
+    var k=e.st==='end'?'rec':(e.st==='soon'?'soon':'live');
+    var info='<dl class="evinfo"><div class="irow"><dt>Дата</dt><dd>'+dateStr(e.off)+'</dd></div><div class="irow"><dt>Время</dt><dd>'+(e.st==='soon'?e.time:(e.st==='end'?'Начало в '+e.time:'Начало в '+e.time+' · идёт'))+'</dd></div><div class="irow"><dt>Турнир</dt><dd>'+e.tour+'</dd></div><div class="irow"><dt>Вид спорта</dt><dd>'+SPN[e.sp]+'</dd></div></dl>';
+    var strm='<div class="pnl strm"><h2>'+(k==='rec'?'Официальная запись':'Официальная трансляция')+'</h2><p>SportWorld не показывает видео сам. Мы даём только ссылку на официального правообладателя.</p><span class="src">[официальный сайт правообладателя]</span><button class="btn c" type="button" data-evt="Переход на сайт правообладателя (демо)">Открыть на официальном сайте</button><button class="btn s" type="button" data-evw="'+k+'">Экран трансляции</button></div>';
+    evRoot.innerHTML='<div class="evh"><span class="tag">'+SPN[e.sp]+'</span><span class="tag">'+e.tour+'</span>'+stBadge(e.st)+'</div><h1 class="evt">'+e.title+'</h1>'+
+      '<div class="evgrid"><div><div class="pnl">'+mid+'</div><div class="pnl"><h2>Статистика</h2>'+stats+'</div></div><aside><div class="pnl"><h2>О событии</h2>'+info+'</div>'+strm+'</aside></div>';
+  }
+  function openEv(id){
+    var e=getEv(id);if(!e)return;
+    evCur={id:id,e:e};evCur=e;evCur._id=id;
+    renderEv();view('event');
+  }
+  setInterval(function(){
+    if(paused||!evCur||!evCur.mid)return;
+    if(document.querySelector('main[data-v="event"]').hidden)return;
+    evCur=getEv(evCur.mid);evCur._id=evCur.mid;renderEv();
+  },1000);
+  evRoot.addEventListener('click',function(ev){
+    var t=ev.target.closest('[data-evt]');
+    if(t){say(t.getAttribute('data-evt'));return}
+    var w=ev.target.closest('[data-evw]');
+    if(!w)return;
+    var k=w.getAttribute('data-evw'),e=evCur,bd=document.getElementById('w-badge');
+    document.getElementById('w-title').textContent=e.title;
+    document.getElementById('w-sub').textContent=SPN[e.sp]+' · '+e.tour;
+    document.getElementById('w-score').textContent=e.sc&&k==='rec'?'Итог: '+e.sc[0]+' : '+e.sc[1]:'';
+    bd.className='badge'+(k==='live'?'':' pu');
+    bd.textContent=k==='live'?'LIVE':(k==='rec'?'Запись':'Скоро · '+e.time);
+    document.getElementById('w-cap').textContent=k==='live'?'Прямой эфир · макет экрана, без видео':(k==='rec'?'Запись события · макет экрана, без видео':'Трансляция ещё не началась · макет экрана, без видео');
+    view('watch');
+  });
+  document.addEventListener('click',function(ev){
+    var el=ev.target.closest('[data-ev]');if(!el)return;
+    var b=ev.target.closest('button,a');
+    if(b&&b!==el&&!b.hasAttribute('data-ev'))return;
+    ev.preventDefault();openEv(el.getAttribute('data-ev'));
+  });
+  document.querySelectorAll('.row[data-ev]').forEach(function(r){
+    r.setAttribute('tabindex','0');r.setAttribute('role','link');
+    r.setAttribute('aria-label','Открыть страницу события: '+(r.querySelector('.t b')||r).textContent);
+    r.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target===r){openEv(r.getAttribute('data-ev'))}});
+  });
+
+  document.querySelectorAll('[data-watch]').forEach(function(b){b.addEventListener('click',function(e){
+    e.preventDefault();
+    var k=b.getAttribute('data-watch'),box=b.closest('.row')||b.closest('.live')||b.closest('.mc');
+    var te=box.querySelector('.t b')||box.querySelector('h2');
+    var se=box.querySelector('.t span'),pe=box.querySelector('p');
+    var time=box.querySelector('.time'),sc=box.querySelector('.score');
+    var bd=document.getElementById('w-badge');
+    document.getElementById('w-title').textContent=te.textContent;
+    document.getElementById('w-sub').textContent=se?se.textContent:(pe&&pe.firstChild?pe.firstChild.textContent:'');
+    document.getElementById('w-score').textContent=sc?'Итог: '+sc.textContent:'';
+    bd.className='badge'+(k==='live'?'':' pu');
+    bd.textContent=k==='live'?'LIVE':(k==='rec'?'Запись':'Скоро'+(time?' · '+time.textContent:''));
+    document.getElementById('w-cap').textContent=k==='live'?'Прямой эфир · макет экрана, без видео':(k==='rec'?'Запись события · макет экрана, без видео':'Трансляция ещё не началась · макет экрана, без видео');
+    view('watch');
+  })});
+
+  /* Избранное: локальное сохранение в браузере */
+  var favKey='sportworld_favorites_v1';
+  /* Миграция избранного при нормализации официальных названий каталога. */
+  var favAliases={
+    'team:Bournemouth':'team:AFC Bournemouth',
+    'team:Celta de Vigo':'team:Celta',
+    'team:Racing de Santander':'team:R. Racing Club',
+    'team:RCD Espanyol':'team:RCD Espanyol de Barcelona',
+    'team:McLaren Mastercard F1 Team':'team:McLaren',
+    'team:Mercedes-AMG PETRONAS F1 Team':'team:Mercedes',
+    'team:Oracle Red Bull Racing':'team:Red Bull Racing',
+    'team:Scuderia Ferrari HP':'team:Ferrari',
+    'team:Atlassian Williams F1 Team':'team:Williams',
+    'team:Visa Cash App Racing Bulls F1 Team':'team:Racing Bulls',
+    'team:Aston Martin Aramco F1 Team':'team:Aston Martin',
+    'team:TGR Haas F1 Team':'team:Haas F1 Team',
+    'team:Audi Revolut F1 Team':'team:Audi',
+    'team:BWT Alpine F1 Team':'team:Alpine',
+    'athlete:Iyo Sky':'athlete:IYO SKY',
+    'athlete:Jiri Prochazka':'athlete:Jiří Procházka'
+  };
+  function getFavs(){
+    try{
+      var raw=JSON.parse(localStorage.getItem(favKey)||'[]');
+      if(!Array.isArray(raw))return [];
+      var migrated=raw.map(function(v){return favAliases[v]||v;});
+      migrated=migrated.filter(function(v,i,a){return a.indexOf(v)===i;});
+      if(JSON.stringify(raw)!==JSON.stringify(migrated))localStorage.setItem(favKey,JSON.stringify(migrated));
+      return migrated;
+    }catch(e){return []}
+  }
+  function saveFavs(a){localStorage.setItem(favKey,JSON.stringify(a))}
+  function favLabel(v){var p=v.split(':');return {type:p[0],name:p.slice(1).join(':')}}
+  function renderFavs(){
+    var arr=getFavs(),list=document.getElementById('favorite-list'),feed=document.getElementById('personal-feed');
+    document.querySelectorAll('[data-fav]').forEach(function(b){
+      var active=arr.indexOf(b.getAttribute('data-fav'))!==-1;
+      b.classList.toggle('active',active);b.textContent=active?'★ В избранном':'☆ Добавить';
+    });
+    list.innerHTML=arr.length?arr.map(function(v){
+      var x=favLabel(v);
+      return '<div class="fav-item"><span>'+x.name+'<small>'+({team:'Команда',athlete:'Спортсмен',tournament:'Турнир'}[x.type]||'Избранное')+'</small></span><button class="fav-btn" data-remove="'+v.replace(/"/g,'&quot;')+'">Удалить</button></div>';
+    }).join(''):'<p class="empty2">Пока ничего не добавлено.</p>';
+    feed.innerHTML=arr.length?arr.map(function(v){
+      var x=favLabel(v);
+      return '<div class="fav-item"><span>'+x.name+'<small>Персональная лента · '+({team:'команда',athlete:'спортсмен',tournament:'турнир'}[x.type]||'интерес')+'</small></span><span class="tag">Подписка</span></div>';
+    }).join(''):'<p class="empty2">Добавьте интересы в избранное, чтобы собрать свою ленту.</p>';
+  }
+  document.addEventListener('click',function(e){
+    var add=e.target.closest('[data-fav]');
+    if(add){
+      var v=add.getAttribute('data-fav'),a=getFavs(),i=a.indexOf(v);
+      if(i<0)a.push(v);else a.splice(i,1);
+      saveFavs(a);renderFavs();say(i<0?'Добавлено в избранное':'Удалено из избранного');return;
+    }
+    var rem=e.target.closest('[data-remove]');
+    if(rem){saveFavs(getFavs().filter(function(x){return x!==rem.getAttribute('data-remove')}));renderFavs();return}
+    var prof=e.target.closest('[data-profile]');
+    if(prof){var box=document.getElementById('profile-'+prof.getAttribute('data-profile'));box.hidden=!box.hidden;prof.textContent=box.hidden?'Открыть профиль':'Скрыть профиль'}
+  });
+  renderFavs();
+
+
+  /* Каталог реальных клубов и спортсменов.
+     Проверка официальных списков: 01.12.2026. Ссылки на источники размещены над каталогом. */
+  var directory = [];
+  function addDirectory(sport, type, icon, names, detail){
+    names.forEach(function(name){
+      directory.push({sport:sport,type:type,icon:icon,name:name,detail:detail});
+    });
+  }
+
+  addDirectory('football','team','⚽',[
+    'AFC Bournemouth','Arsenal','Aston Villa','Brentford','Brighton & Hove Albion',
+    'Chelsea','Coventry City','Crystal Palace','Everton','Fulham','Hull City',
+    'Ipswich Town','Leeds United','Liverpool','Manchester City','Manchester United',
+    'Newcastle United','Nottingham Forest','Sunderland','Tottenham Hotspur'
+  ],'Клуб АПЛ · сезон 2026/27');
+
+  addDirectory('football','team','⚽',[
+    'Athletic Club','Atlético de Madrid','CA Osasuna','Celta','Deportivo Alavés',
+    'Elche CF','FC Barcelona','Getafe CF','Levante UD','Málaga CF','R. Racing Club',
+    'Rayo Vallecano','RC Deportivo','RCD Espanyol de Barcelona','Real Betis','Real Madrid',
+    'Real Sociedad','Sevilla FC','Valencia CF','Villarreal CF'
+  ],'Клуб LALIGA EA SPORTS · сезон 2026/27');
+
+  addDirectory('nba','team','🏀',[
+    'Atlanta Hawks','Boston Celtics','Brooklyn Nets','Charlotte Hornets','Chicago Bulls',
+    'Cleveland Cavaliers','Dallas Mavericks','Denver Nuggets','Detroit Pistons',
+    'Golden State Warriors','Houston Rockets','Indiana Pacers','LA Clippers',
+    'Los Angeles Lakers','Memphis Grizzlies','Miami Heat','Milwaukee Bucks',
+    'Minnesota Timberwolves','New Orleans Pelicans','New York Knicks',
+    'Oklahoma City Thunder','Orlando Magic','Philadelphia 76ers','Phoenix Suns',
+    'Portland Trail Blazers','Sacramento Kings','San Antonio Spurs','Toronto Raptors',
+    'Utah Jazz','Washington Wizards'
+  ],'Баскетбольная команда · NBA 2026/27');
+
+  addDirectory('wwe','athlete','🤼',[
+    'AJ Lee','Alexa Bliss','Asuka','Austin Theory','Bayley','Becky Lynch',
+    'Bianca Belair','Bron Breakker','Bronson Reed','Cody Rhodes','CM Punk',
+    'Drew McIntyre','Finn Bálor','Gunther','Jey Uso','Jimmy Uso','LA Knight',
+    'Liv Morgan','Logan Paul','Randy Orton','Rhea Ripley','Roman Reigns',
+    'Seth Rollins','The Miz','Tiffany Stratton','IYO SKY','Dominik Mysterio',
+    'Rey Mysterio','Sami Zayn','Kevin Owens'
+  ],'Рестлер · WWE');
+
+  addDirectory('ufc','athlete','🥊',[
+    'Alex Pereira','Alexander Volkanovski','Amir Albazi','Arman Tsarukyan',
+    'Carlos Ulberg','Ciryl Gane','Dricus du Plessis','Ilia Topuria',
+    'Islam Makhachev','Jiří Procházka','Justin Gaethje','Kayla Harrison',
+    'Khamzat Chimaev','Mackenzie Dern','Manel Kape','Merab Dvalishvili',
+    'Natalia Silva','Petr Yan','Sean Strickland','Tom Aspinall',
+    'Valentina Shevchenko','Zhang Weili','Joshua Van','Brandon Moreno'
+  ],'Боец · UFC');
+
+  addDirectory('f1','team','🏎️',[
+    'Mercedes','Ferrari','Red Bull Racing','McLaren','Racing Bulls','Alpine',
+    'Haas F1 Team','Audi','Williams','Aston Martin','Cadillac'
+  ],'Команда чемпионата мира Формулы 1 · сезон 2026');
+
+  addDirectory('f1','athlete','🏁',[
+    'George Russell','Kimi Antonelli','Charles Leclerc','Lewis Hamilton',
+    'Max Verstappen','Isack Hadjar','Lando Norris','Oscar Piastri',
+    'Liam Lawson','Arvid Lindblad','Pierre Gasly','Franco Colapinto',
+    'Oliver Bearman','Rafael Camara','Nico Hülkenberg','Gabriel Bortoleto',
+    'Carlos Sainz','Alexander Albon','Fernando Alonso','Lance Stroll',
+    'Sergio Pérez','Valtteri Bottas'
+  ],'Пилот Формулы 1 · сезон 2026');
+
+  function renderDirectory(){
+    var grid=document.getElementById('catalog-grid');
+    if(!grid)return;
+    var search=(document.getElementById('catalog-search').value||'').toLocaleLowerCase();
+    var filter=document.getElementById('catalog-filter').value;
+    var list=directory.filter(function(item){
+      var matchesSport=filter==='all'||item.sport===filter;
+      var matchesText=(item.name+' '+item.detail).toLocaleLowerCase().indexOf(search)!==-1;
+      return matchesSport&&matchesText;
+    });
+    document.getElementById('catalog-count').textContent='Найдено: '+list.length+' · Всего в каталоге: '+directory.length;
+    grid.innerHTML=list.map(function(item){
+      var favType=item.type==='team'?'team':'athlete';
+      var key=favType+':'+item.name;
+      return '<article class="catalog-card">'+
+        '<div class="catalog-top"><span class="catalog-icon">'+item.icon+'</span><span class="new-meta">'+
+        ({football:'Футбол',nba:'NBA',wwe:'WWE',ufc:'UFC',f1:'Формула 1'}[item.sport])+
+        '</span></div><h3>'+item.name+'</h3><p>'+item.detail+'</p>'+
+        '<button class="fav-btn" type="button" data-fav="'+key.replace(/"/g,'&quot;')+'">☆ Добавить</button></article>';
+    }).join('');
+    if(!list.length)grid.innerHTML='<p class="empty2">По вашему запросу ничего не найдено.</p>';
+    renderFavs();
+  }
+  document.getElementById('catalog-search').addEventListener('input',renderDirectory);
+  document.getElementById('catalog-filter').addEventListener('change',renderDirectory);
+  renderDirectory();
+
+  /* Демонстрационные турнирные таблицы */
+  var standings={
+    epl:{head:['#','Клуб','И','О'],rows:[['1','Arsenal','10','25'],['2','Manchester City','10','23'],['3','Liverpool','10','22'],['4','Aston Villa','10','20'],['5','Tottenham','10','18']]},
+    laliga:{head:['#','Клуб','И','О'],rows:[['1','Real Madrid','10','27'],['2','Barcelona','10','24'],['3','Girona','10','22'],['4','Atlético Madrid','10','20'],['5','Real Sociedad','10','18']]},
+    ucl:{head:['#','Клуб','И','О'],rows:[['1','Real Madrid','6','16'],['2','Bayern München','6','14'],['3','Manchester City','6','13'],['4','Inter','6','12'],['5','PSG','6','10']]},
+    nba:{head:['#','Команда','И','П'],rows:[['1','Boston Celtics','10','8'],['2','Denver Nuggets','10','7'],['3','Milwaukee Bucks','10','7'],['4','Phoenix Suns','10','6'],['5','Los Angeles Lakers','10','6']]}
+  };
+  function renderTable(key){
+    var t=standings[key];if(!t)return;
+    document.getElementById('standing-head').innerHTML='<tr>'+t.head.map(function(x){return '<th>'+x+'</th>'}).join('')+'</tr>';
+    document.getElementById('standing-body').innerHTML=t.rows.map(function(r){return '<tr>'+r.map(function(x){return '<td>'+x+'</td>'}).join('')+'</tr>'}).join('');
+    document.querySelectorAll('[data-table]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-table')===key)});
+  }
+  document.querySelectorAll('[data-table]').forEach(function(b){b.addEventListener('click',function(){renderTable(b.getAttribute('data-table'))})});
+  renderTable('epl');
+
+})();
+</script>
+</body>
+</html>
