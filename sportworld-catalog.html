@@ -291,6 +291,44 @@ main,footer{position:relative;z-index:1}
 @media(max-width:900px){.catalog-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.catalog-grid{grid-template-columns:1fr 1fr}.catalog-tools select{width:100%}.catalog-card{padding:13px}}
 
+
+/* v2 */
+.demo-chip{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;border:1px dashed var(--purple);color:var(--purple);font-size:11px;font-weight:800;white-space:nowrap}
+header .bar{position:relative}
+.burger{display:none;width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:20px}
+.gsearch{position:relative}
+.gsearch input{height:40px;width:200px;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:0 12px;font:600 14px Manrope,sans-serif}
+.gres{position:absolute;right:0;top:46px;width:340px;max-height:380px;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px;z-index:30;display:none}
+.gres.show{display:block}
+.gres button{display:flex;width:100%;gap:10px;align-items:center;text-align:left;background:none;border:0;color:var(--ink);padding:10px;border-radius:10px;font:600 14px Manrope,sans-serif}
+.gres button:hover{background:var(--chip)}
+.gres small{color:var(--muted);margin-left:auto;font-size:12px}
+@media(max-width:1240px){.burger{display:block;margin-left:auto}.bar{gap:12px}nav.main{display:none;position:absolute;left:0;right:0;top:68px;flex-direction:column;gap:0;background:#000;border:1px solid var(--line);border-radius:0 0 16px 16px;padding:8px 20px 16px;max-height:calc(100vh - 80px);overflow:auto}nav.main.open{display:flex}nav.main a{padding:12px 0}.gsearch input,.gres{width:100%}.gres{top:46px}}
+.datebar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0 4px}
+.datebar label{font-weight:700;font-size:14px;color:var(--muted)}
+.datebar input{height:40px;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:0 12px;font:600 14px Manrope,sans-serif}
+.cat2{flex:none;height:38px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:14px;color:var(--ink)}
+.cat2.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.tm small{display:block;font-size:11px;color:var(--muted);font-weight:600}
+.sc .n b.lead{color:var(--red-l)}
+.nmeta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px;font-size:12px;color:var(--muted);font-weight:600}
+.news-body p{line-height:1.55}
+.news-src{display:inline-block;margin-top:8px;font-size:12px;color:var(--purple);text-decoration:underline;text-underline-offset:2px}
+.standings .pbar{display:block;height:4px;border-radius:2px;background:var(--teal);margin-top:4px}
+.fm i{display:inline-block;width:18px;height:18px;line-height:18px;border-radius:50%;font-size:10px;font-style:normal;text-align:center;font-weight:800;margin-right:3px;background:#2A2535}
+.fm i.w{background:#1F7A4D}.fm i.l{background:#9C1C2A}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal[hidden]{display:none}
+.mbox{position:relative;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;max-width:580px;width:100%;max-height:90vh;overflow:auto}
+.mx{position:absolute;right:14px;top:12px;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:22px}
+.mbox h2{margin:12px 0 6px;font-size:26px;padding-right:40px}
+.mbox h3{margin:16px 0 8px}
+.mbox select{width:100%;height:44px;background:#000;border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:0 12px;font:600 14px Manrope,sans-serif}
+.cmp{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+.cmp th,.cmp td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:center}
+.cmp td:first-child{text-align:left;color:var(--muted)}
+.cmp .w{color:var(--purple);font-weight:800}
+.fav-item[data-ev]{cursor:pointer}
 </style>
 </head>
 <body>
@@ -321,7 +359,7 @@ main,footer{position:relative;z-index:1}
 <header>
   <div class="wrap bar">
     <a class="logo" href="#top" aria-label="SportWorld"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6c3.5 3.5 3.5 9.3 0 12.8M18.4 5.6c-3.5 3.5-3.5 9.3 0 12.8"/></svg></i><b>SportWorld</b></a>
-    <nav class="main" aria-label="Основная навигация">
+    <nav class="main" id="mainnav" aria-label="Основная навигация">
       <a href="#sports">Виды спорта</a>
       <a href="#live-scores">Live</a>
       <a href="#schedule">Расписание</a>
@@ -333,7 +371,9 @@ main,footer{position:relative;z-index:1}
       <a href="#directory">Каталог</a>
       <a href="#how">Как это работает</a>
       <a href="#" data-view="feedback">Обратная связь</a>
+      <div class="gsearch"><input id="gs" type="search" placeholder="Поиск по сайту" aria-label="Поиск по сайту" autocomplete="off"><div class="gres" id="gres"></div></div>
     </nav>
+    <button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="mainnav">☰</button>
     <a class="btn p" href="#" data-toast="Переход на экран входа">Войти</a>
   </div>
 </header>
@@ -350,9 +390,9 @@ main,footer{position:relative;z-index:1}
         </div>
       </div>
       <div class="live" aria-label="Сейчас в эфире">
-        <span class="badge">LIVE</span>
-        <h2>Команда А — Команда Б</h2>
-        <p>Футбол · Лига [название]<br>Официальная бесплатная трансляция</p>
+        <span class="badge">LIVE</span> <span class="demo-chip">Демо-матч</span>
+        <h2>Arsenal — Manchester City</h2>
+        <p>Футбол · Премьер-лига<br>Трансляция откроется на сайте правообладателя</p>
         <button class="btn c" type="button" data-watch="live">Смотреть сейчас</button> <a class="btn s" href="#" data-ev="m1" style="height:44px;margin-left:8px;color:#fff;border-color:#fff">О матче</a>
       </div>
     </div>
@@ -360,7 +400,7 @@ main,footer{position:relative;z-index:1}
     <section class="blk" id="live-scores" style="padding-top:24px">
       <div class="sh" style="margin-bottom:8px"><h2>Live-результаты</h2></div>
       <div class="lvbar">
-        <span class="note2">Счёт, таймер и статистика обновляются автоматически. Демо-симуляция: данные вымышленные, 1 секунда = 1 минута матча.</span>
+        <span class="demo-chip">ДЕМО-РЕЖИМ</span><span class="note2">Команды реальные, но матчи и счёт сгенерированы в браузере и не отражают настоящие игры. 1 секунда = 1 минута матча.</span>
         <button class="sm" id="lv-pause" type="button" aria-pressed="false">Пауза</button>
         <button class="sm" id="lv-reset" type="button">Начать заново</button>
       </div>
@@ -380,7 +420,7 @@ main,footer{position:relative;z-index:1}
     </section>
 
     <section class="blk" id="schedule">
-      <div class="sh"><h2>Расписание</h2><a href="#" data-toast="Полное расписание (экран пока не нарисован)">Всё расписание</a></div>
+      <div class="sh"><h2>Расписание</h2><span class="demo-chip">Демо-расписание</span></div>
       <div class="cats" role="group" aria-label="Фильтр по виду спорта">
         <button class="cat on" type="button" data-c="all">Все</button>
         <button class="cat" type="button" data-c="wwe">WWE</button>
@@ -389,20 +429,15 @@ main,footer{position:relative;z-index:1}
         <button class="cat" type="button" data-c="football">Футбол</button>
         <button class="cat" type="button" data-c="basket">Баскетбол</button>
       </div>
+      <div class="datebar"><label for="sch-date">Календарь:</label><input type="date" id="sch-date"><button class="sm" id="sch-today" type="button">Сегодня</button><button class="sm" id="sch-all" type="button">Все даты</button></div>
       <div class="two" style="margin-top:20px">
-        <div>
-          <div class="row" data-ev="s1" data-s="football"><div class="time">19:00</div><div class="t"><b>Команда А — Команда Б</b><span>Лига [название]</span></div><span class="tag">Футбол</span><button class="lnk" type="button" data-watch="soon">Смотреть</button></div>
-          <div class="row" data-ev="s2" data-s="ufc"><div class="time">21:30</div><div class="t"><b>Участник 1 — Участник 2</b><span>Главный бой</span></div><span class="tag">UFC</span><button class="lnk" type="button" data-watch="soon">Смотреть</button></div>
-          <div class="row" data-ev="s3" data-s="f1"><div class="time">22:00</div><div class="t"><b>Гран-при [название]</b><span>Гонка</span></div><span class="tag">Ф1</span><button class="lnk" type="button" data-watch="soon">Смотреть</button></div>
-          <div class="row" data-ev="s4" data-s="wwe"><div class="time">03:00</div><div class="t"><b>Событие [название]</b><span>Шоу</span></div><span class="tag">WWE</span><button class="lnk" type="button" data-watch="soon">Смотреть</button></div>
-          <div class="row" data-ev="s5" data-s="basket"><div class="time">04:30</div><div class="t"><b>Команда В — Команда Г</b><span>Лига [название]</span></div><span class="tag">Баскетбол</span><button class="lnk" type="button" data-watch="soon">Смотреть</button></div>
-          <div class="empty" id="empty">В этой категории пока нет событий</div>
-        </div>
+        <div id="sch-list"></div>
         <div id="results">
           <div class="sh" style="margin-bottom:12px"><h2 style="font-size:22px">Результаты</h2></div>
-          <div class="row" data-ev="r1" data-s="football"><div class="t"><b>Команда А · Команда Б</b><span>Футбол</span></div><div class="score">2 : 1</div><button class="lnk" type="button" data-watch="rec">Запись</button></div>
-          <div class="row" data-ev="r2" data-s="basket"><div class="t"><b>Команда В · Команда Г</b><span>Баскетбол</span></div><div class="score">98 : 94</div><button class="lnk" type="button" data-watch="rec">Запись</button></div>
-          <div class="row" data-ev="r3" data-s="ufc"><div class="t"><b>Участник 1 · Участник 2</b><span>UFC</span></div><div class="score">Победа</div><button class="lnk" type="button" data-watch="rec">Запись</button></div>
+          <div class="cats" id="res-cats" role="group" aria-label="Фильтр результатов по виду спорта" style="margin-bottom:12px">
+            <button class="cat2 on" type="button" data-k="all">Все</button><button class="cat2" type="button" data-k="football">Футбол</button><button class="cat2" type="button" data-k="basket">Баскетбол</button><button class="cat2" type="button" data-k="ufc">UFC</button><button class="cat2" type="button" data-k="f1">Ф1</button><button class="cat2" type="button" data-k="wwe">WWE</button>
+          </div>
+          <div id="res-list"></div>
         </div>
       </div>
     </section>
@@ -453,28 +488,25 @@ main,footer{position:relative;z-index:1}
     </section>
 
     <section class="blk" id="news">
-      <div class="sh"><h2>Спортивные новости</h2><span class="new-meta">Новостная витрина · демо</span></div>
-      <div class="news-grid">
-        <article class="news-card"><div class="news-art">🤼</div><div class="news-body"><span class="new-meta">WWE</span><h3>Главные сюжеты и анонсы рестлинг-шоу</h3><p>Раздел для новостей WWE, результатов шоу и объявленных матчей.</p></div></article>
-        <article class="news-card"><div class="news-art">🥊</div><div class="news-body"><span class="new-meta">UFC</span><h3>Карды турниров и новости бойцов</h3><p>Анонсы поединков, результаты и изменения в кардах.</p></div></article>
-        <article class="news-card"><div class="news-art">⚽</div><div class="news-body"><span class="new-meta">Футбол</span><h3>Трансферный центр</h3><p>Слухи, подтверждённые переходы и комментарии клубов.</p></div></article>
-        <article class="news-card"><div class="news-art">🏎️</div><div class="news-body"><span class="new-meta">Формула 1</span><h3>Новости паддока и гоночных уик-эндов</h3><p>Квалификации, составы команд и ключевые события этапов.</p></div></article>
-        <article class="news-card"><div class="news-art">🏀</div><div class="news-body"><span class="new-meta">Баскетбол</span><h3>NBA: матчи, обмены и выступления игроков</h3><p>Материалы о командах, статистике и важных событиях лиги.</p></div></article>
-        <article class="news-card"><div class="news-art">🌍</div><div class="news-body"><span class="new-meta">Все виды спорта</span><h3>Последние спортивные события</h3><p>Общий поток обновлений из разных спортивных дисциплин.</p></div></article>
+      <div class="sh"><h2>Спортивные новости</h2><span class="new-meta">Справочные материалы · демо</span></div>
+      <div class="cats" id="news-cats" role="group" aria-label="Категории новостей" style="margin-bottom:14px">
+        <button class="cat2 on" type="button" data-k="all">Все</button><button class="cat2" type="button" data-k="football">Футбол</button><button class="cat2" type="button" data-k="basket">Баскетбол</button><button class="cat2" type="button" data-k="ufc">UFC</button><button class="cat2" type="button" data-k="f1">Ф1</button><button class="cat2" type="button" data-k="wwe">WWE</button>
       </div>
-      <p class="section-note">Карточки новостей пока демонстрационные и не обновляются автоматически.</p>
+      <div class="news-grid" id="news-grid"></div>
+      <p class="section-note">Это справочные материалы-заглушки, а не новости дня: ленты новостей пока нет. Для настоящих новостей понадобится API или проверенные источники.</p>
     </section>
 
     <section class="blk" id="tables">
-      <div class="sh"><h2>Турнирные таблицы</h2><span class="new-meta">Примеры интерфейса</span></div>
+      <div class="sh"><h2>Турнирные таблицы</h2><span class="demo-chip">Демо-данные</span></div>
       <div class="table-tabs" role="tablist" aria-label="Выбор таблицы">
         <button class="table-tab on" data-table="epl">АПЛ</button>
         <button class="table-tab" data-table="laliga">Ла Лига</button>
+        <button class="table-tab" data-table="bundes">Бундеслига</button>
         <button class="table-tab" data-table="ucl">Лига чемпионов</button>
         <button class="table-tab" data-table="nba">NBA</button>
       </div>
       <div class="table-wrap"><table class="standings"><thead id="standing-head"></thead><tbody id="standing-body"></tbody></table></div>
-      <p class="section-note">Названия клубов реальные, но места и показатели в таблицах демонстрационные. Для актуальных очков и статистики нужен спортивный API.</p>
+      <p class="section-note">Названия клубов реальные, но места, очки и форма сгенерированы в браузере и не отражают настоящий чемпионат. Для актуальных данных нужен спортивный API.</p>
     </section>
 
     <section class="blk" id="athletes">
@@ -528,10 +560,10 @@ main,footer{position:relative;z-index:1}
       <textarea id="fb-msg" maxlength="500" placeholder="Опишите, что произошло или что хотите предложить"></textarea>
       <div class="cnt"><span class="e" id="fb-err"></span><span id="fb-cnt">0 / 500</span></div>
       <label for="fb-mail">Email для ответа (необязательно)</label>
-      <input id="fb-mail" type="email" placeholder="name@example.com" style="margin-bottom:20px">
+      <input id="fb-mail" type="email" placeholder="name@example.com" style="margin-bottom:6px"><div class="cnt" style="margin:0 0 20px"><span class="e" id="fb-mail-err"></span><span></span></div>
       <input id="fb-file" type="file" accept="image/*" hidden>
-      <button class="attach" id="fb-attach" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11l-9 9a5 5 0 01-7-7l9-9a3.5 3.5 0 015 5l-9 9a2 2 0 01-3-3l8-8"/></svg><span id="fb-attach-t">Прикрепить скриншот</span></button>
-      <div class="note">Ваши сообщения остаются конфиденциальными. Мы никому не покажем, что вы писали.</div>
+      <button class="attach" id="fb-attach" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11l-9 9a5 5 0 01-7-7l9-9a3.5 3.5 0 015 5l-9 9a2 2 0 01-3-3l8-8"/></svg><span id="fb-attach-t">Прикрепить скриншот</span></button><div class="cnt" style="margin:-8px 0 16px"><span class="e" id="fb-file-err"></span><span>PNG/JPG, до 5 МБ</span></div>
+      <div class="note">Демо-форма: обращение сохраняется только в вашем браузере и пока не отправляется на сервер.</div>
       <button class="btn p" id="fb-send" type="button">Отправить</button>
     </div>
   </div>
@@ -541,7 +573,7 @@ main,footer{position:relative;z-index:1}
   <div class="wrap sentp">
     <div class="ok"><svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#A98BFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
     <h1>Спасибо!</h1>
-    <p>Мы получили ваше сообщение и прочитаем его. Если вы оставили email, ответим туда.</p>
+    <p id="sent-info">Обращение сохранено.</p><p style="margin-top:-18px">Это демо-версия: на сервер сообщение пока не уходит, поэтому ответа на email не будет.</p>
     <div class="cta">
       <a class="btn p" href="#" data-view="home" style="height:52px;padding:0 28px;font-size:16px">На главную</a>
       <a class="btn s" href="#" data-view="feedback" data-reset="1" style="height:52px;padding:0 28px;font-size:16px">Написать ещё</a>
@@ -560,20 +592,15 @@ main,footer{position:relative;z-index:1}
           <div class="pcap" id="w-cap">Прямой эфир · макет экрана, без видео</div>
         </div>
         <div class="winfo">
-          <h1 id="w-title">Команда А — Команда Б</h1>
-          <div class="meta"><span id="w-sub">Футбол · Лига [название]</span><span class="score-l" id="w-score"></span></div>
+          <h1 id="w-title">Arsenal — Manchester City</h1>
+          <div class="meta"><span id="w-sub">Футбол · Премьер-лига · демо</span><span class="score-l" id="w-score"></span></div>
           <div class="srcbox">
             <p><b>Официальная бесплатная трансляция</b>SportWorld не показывает видео сам: просмотр откроется на сайте правообладателя.</p>
             <a class="btn c" href="#" data-toast="Переход на сайт правообладателя (демо)" style="height:52px;padding:0 24px;flex:none">Открыть на сайте</a>
           </div>
         </div>
       </div>
-      <aside class="side">
-        <h2>Ещё сегодня</h2>
-        <div class="row"><div class="time">21:30</div><div class="t"><b>Участник 1 — Участник 2</b><span>UFC · Главный бой</span></div><button class="lnk" type="button" data-watch="soon">Смотреть</button></div>
-        <div class="row"><div class="time">22:00</div><div class="t"><b>Гран-при [название]</b><span>Формула 1 · Гонка</span></div><button class="lnk" type="button" data-watch="soon">Смотреть</button></div>
-        <div class="row"><div class="time">04:30</div><div class="t"><b>Команда В — Команда Г</b><span>Баскетбол · Лига [название]</span></div><button class="lnk" type="button" data-watch="soon">Смотреть</button></div>
-      </aside>
+      <aside class="side"><h2>Ещё сегодня</h2><div id="side-list"></div></aside>
     </div>
   </div>
 </main>
@@ -587,11 +614,13 @@ main,footer{position:relative;z-index:1}
 
 <footer>
   <div class="wrap">
-    <div>© SportWorld. Бесплатная спортивная платформа.<div class="demo">Демо-данные для прототипа: события и счета вымышленные.</div></div>
+    <div>© SportWorld. Бесплатная спортивная платформа.<div class="demo">Демо-режим: расписание, счета, таблицы и показатели сгенерированы в браузере и не отражают реальные события. Составы лиг и названия клубов сверены с официальными сайтами.</div></div>
     <div>Мы публикуем только ссылки на официальные трансляции. · <a href="#" data-view="feedback" style="color:var(--purple);font-weight:700">Обратная связь</a></div>
   </div>
+  <div class="wrap catalog-sources section-note" style="display:block;margin-top:14px">Официальные источники: <a href="https://www.premierleague.com/" target="_blank" rel="noopener noreferrer">Premier League</a> · <a href="https://www.laliga.com/" target="_blank" rel="noopener noreferrer">LALIGA</a> · <a href="https://www.uefa.com/" target="_blank" rel="noopener noreferrer">UEFA</a> · <a href="https://www.nba.com/" target="_blank" rel="noopener noreferrer">NBA</a> · <a href="https://www.ufc.com/" target="_blank" rel="noopener noreferrer">UFC</a> · <a href="https://www.wwe.com/" target="_blank" rel="noopener noreferrer">WWE</a> · <a href="https://www.formula1.com/" target="_blank" rel="noopener noreferrer">Formula 1</a></div>
 </footer>
 
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="m-title"><div class="mbox"><button class="mx" id="m-close" type="button" aria-label="Закрыть">×</button><div id="m-body"></div></div></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -600,12 +629,10 @@ main,footer{position:relative;z-index:1}
   function say(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('show')},2400)}
   document.querySelectorAll('[data-toast]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();say(b.getAttribute('data-toast'))})});
   function filter(k){
-    var n=0;
+    curSp=k;curRes=k;
     document.querySelectorAll('.cat').forEach(function(c){c.classList.toggle('on',c.getAttribute('data-c')===k)});
-    document.querySelectorAll('#schedule [data-s]').forEach(function(r){
-      var ok=k==='all'||r.getAttribute('data-s')===k;r.style.display=ok?'':'none';if(ok)n++;
-    });
-    document.getElementById('empty').style.display=n?'none':'block';
+    document.querySelectorAll('#res-cats .cat2').forEach(function(c){c.classList.toggle('on',c.getAttribute('data-k')===k)});
+    renderSchedule();renderResults();
   }
   document.querySelectorAll('.cat').forEach(function(c){c.addEventListener('click',function(){filter(c.getAttribute('data-c'))})});
   document.querySelectorAll('.sport').forEach(function(s){s.addEventListener('click',function(){filter(s.getAttribute('data-f'))})});
@@ -618,7 +645,7 @@ main,footer{position:relative;z-index:1}
     document.getElementById('fb-msg').value='';document.getElementById('fb-mail').value='';
     document.getElementById('fb-file').value='';document.getElementById('fb-cnt').textContent='0 / 500';
     document.getElementById('fb-attach-t').textContent='Прикрепить скриншот';
-    document.getElementById('fb-err').textContent='';document.getElementById('fb-msg').classList.remove('err');
+    document.getElementById('fb-err').textContent='';document.getElementById('fb-msg').classList.remove('err');document.getElementById('fb-mail-err').textContent='';document.getElementById('fb-file-err').textContent='';document.getElementById('fb-mail').classList.remove('err');
     document.querySelectorAll('.fchip').forEach(function(c,i){c.classList.toggle('on',i===0)});
   }
   document.querySelectorAll('[data-view]').forEach(function(a){a.addEventListener('click',function(e){
@@ -637,11 +664,25 @@ main,footer{position:relative;z-index:1}
   document.getElementById('fb-file').addEventListener('change',function(){
     document.getElementById('fb-attach-t').textContent=this.files&&this.files[0]?this.files[0].name:'Прикрепить скриншот';
   });
+  var mail=document.getElementById('fb-mail');
+  function fbCheck(){
+    var m=msg.value.trim(),em=mail.value.trim(),f=document.getElementById('fb-file').files[0];
+    var e1=!m?'Напишите сообщение':(m.length<10?'Слишком коротко: добавьте ещё '+(10-m.length)+' симв. (минимум 10)':'');
+    var e2=em&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)?'Проверьте email, например name@example.com':'';
+    var e3=f?(f.type.indexOf('image/')!==0?'Нужен файл-изображение (PNG, JPG)':(f.size>5*1048576?'Файл больше 5 МБ':'')):'';
+    document.getElementById('fb-err').textContent=e1;msg.classList.toggle('err',!!e1);msg.setAttribute('aria-invalid',!!e1);
+    document.getElementById('fb-mail-err').textContent=e2;mail.classList.toggle('err',!!e2);mail.setAttribute('aria-invalid',!!e2);
+    document.getElementById('fb-file-err').textContent=e3;
+    if(e1)msg.focus();else if(e2)mail.focus();
+    return !(e1||e2||e3);
+  }
+  mail.addEventListener('input',function(){mail.classList.remove('err');document.getElementById('fb-mail-err').textContent=''});
   document.getElementById('fb-send').addEventListener('click',function(){
-    var bad=!msg.value.trim();
-    msg.classList.toggle('err',bad);
-    document.getElementById('fb-err').textContent=bad?'Напишите сообщение':'';
-    if(!bad)view('sent');
+    if(!fbCheck())return;
+    var topic=(document.querySelector('.fchip.on')||{}).textContent||'Другое',id='SW-'+Date.now().toString(36).slice(-5).toUpperCase();
+    try{var L=JSON.parse(localStorage.getItem('sportworld_feedback_v1')||'[]');L.push({id:id,topic:topic,msg:msg.value.trim(),mail:mail.value.trim(),at:new Date().toISOString()});localStorage.setItem('sportworld_feedback_v1',JSON.stringify(L))}catch(e){}
+    document.getElementById('sent-info').textContent='Обращение сохранено. Тема: «'+topic+'», номер: '+id+'.';
+    view('sent');
   });
 
 
@@ -649,10 +690,10 @@ main,footer{position:relative;z-index:1}
   var FR=[['pos','Владение мячом',1],['shots','Удары'],['on','Удары в створ'],['cor','Угловые'],['yc','Жёлтые карточки']];
   var BR=[['fg','Реализация бросков',1],['reb','Подборы'],['ast','Передачи'],['to','Потери']];
   function seed(){return [
-    {id:'m1',sp:'football',lg:'Лига [название]',n:['Команда А','Команда Б'],sc:[1,1],st:'live',min:67,brk:0,stats:{pos:[54,46],shots:[9,7],on:[4,3],cor:[5,3],yc:[1,2]},evT:0,evTxt:''},
-    {id:'m2',sp:'basket',lg:'Лига [название]',n:['Команда В','Команда Г'],sc:[52,49],st:'live',q:3,clock:330,brk:0,stats:{fg:[47,44],reb:[18,16],ast:[11,9],to:[5,7]},evT:0,evTxt:''},
-    {id:'m3',sp:'football',lg:'Лига [название]',n:['Команда Д','Команда Е'],sc:[0,0],st:'break',min:45,brk:6,stats:{pos:[48,52],shots:[5,6],on:[1,2],cor:[2,3],yc:[0,1]},evT:0,evTxt:''},
-    {id:'m4',sp:'football',lg:'Лига [название]',n:['Команда Ж','Команда З'],sc:[3,2],st:'end',min:90,brk:0,stats:{pos:[51,49],shots:[14,11],on:[7,5],cor:[6,4],yc:[2,3]},evT:0,evTxt:''}
+    {id:'m1',sp:'football',lg:'Премьер-лига · демо',n:['Arsenal','Manchester City'],sc:[1,1],st:'live',min:67,brk:0,stats:{pos:[54,46],shots:[9,7],on:[4,3],cor:[5,3],yc:[1,2]},evT:0,evTxt:''},
+    {id:'m2',sp:'basket',lg:'NBA · демо',n:['Boston Celtics','Los Angeles Lakers'],sc:[52,49],st:'live',q:3,clock:330,brk:0,stats:{fg:[47,44],reb:[18,16],ast:[11,9],to:[5,7]},evT:0,evTxt:''},
+    {id:'m3',sp:'football',lg:'LALIGA · демо',n:['Real Madrid','FC Barcelona'],sc:[0,0],st:'break',min:45,brk:6,stats:{pos:[48,52],shots:[5,6],on:[1,2],cor:[2,3],yc:[0,1]},evT:0,evTxt:''},
+    {id:'m4',sp:'football',lg:'Премьер-лига · демо',n:['Liverpool','Chelsea'],sc:[3,2],st:'end',min:90,brk:0,stats:{pos:[51,49],shots:[14,11],on:[7,5],cor:[6,4],yc:[2,3]},evT:0,evTxt:''}
   ]}
   var M=seed(),paused=false,lvG=document.getElementById('lv-grid'),lvSr=document.getElementById('lv-sr');
   function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
@@ -663,8 +704,8 @@ main,footer{position:relative;z-index:1}
       return '<div class="sr" data-k="'+x[0]+'"><b class="hv"></b><div><span class="lb">'+x[1]+'</span><div class="bar"><i class="bh"></i><i class="ba"></i></div></div><b class="av"></b></div>';
     }).join('');
     return '<article class="mc" data-ev="'+m.id+'" id="'+m.id+'" aria-label="'+m.n[0]+' — '+m.n[1]+'">'+
-      '<div class="mh"><span class="tag">'+(fb?'Футбол':'Баскетбол')+'</span><span class="lg">'+m.lg+'</span><span class="badge" data-r="bd"></span></div>'+
-      '<div class="mb"><div class="tm">'+m.n[0]+'</div><div class="sc"><div class="n"><b data-r="h"></b><i>:</i><b data-r="a"></b></div><div class="tmr" data-r="tm"></div><div class="ev" data-r="ev"></div></div><div class="tm">'+m.n[1]+'</div></div>'+
+      '<div class="mh"><span class="tag">'+(fb?'Футбол':'Баскетбол')+'</span><span class="lg">'+m.lg+'</span><span class="demo-chip">Демо</span><span class="badge" data-r="bd"></span></div>'+
+      '<div class="mb"><div class="tm">'+m.n[0]+'<small>Хозяева</small></div><div class="sc"><div class="n"><b data-r="h"></b><i>:</i><b data-r="a"></b></div><div class="tmr" data-r="tm"></div><div class="ev" data-r="ev"></div></div><div class="tm">'+m.n[1]+'<small>Гости</small></div></div>'+
       '<div class="mf"><button class="lnk" type="button" data-r="tg" aria-expanded="false" aria-controls="'+m.id+'-s">Статистика</button><button class="lnk" type="button" data-r="w" data-watch="live">Смотреть</button><button class="lnk" type="button" data-ev="'+m.id+'">О матче</button></div>'+
       '<div class="ms" id="'+m.id+'-s" hidden>'+rows+'</div>'+
       '<div hidden><div class="t"><b>'+m.n[0]+' — '+m.n[1]+'</b><span>'+(fb?'Футбол':'Баскетбол')+' · '+m.lg+'</span></div></div></article>';
@@ -676,7 +717,7 @@ main,footer{position:relative;z-index:1}
     var bd=q(m,'bd');
     bd.className='badge '+(m.st==='live'?'live':(m.st==='break'?'br':'fin'));
     bd.textContent=m.st==='live'?'LIVE':(m.st==='break'?'Перерыв':'Завершён');
-    q(m,'h').textContent=m.sc[0];q(m,'a').textContent=m.sc[1];
+    q(m,'h').textContent=m.sc[0];q(m,'a').textContent=m.sc[1];q(m,'h').classList.toggle('lead',m.sc[0]>m.sc[1]);q(m,'a').classList.toggle('lead',m.sc[1]>m.sc[0]);
     var t;
     if(m.st==='break')t='Перерыв';
     else if(m.st==='end')t='Матч завершён';
@@ -745,17 +786,156 @@ main,footer{position:relative;z-index:1}
   var SPN={football:'Футбол',basket:'Баскетбол',ufc:'UFC',f1:'Формула 1',wwe:'WWE'};
   var UR=[['ss','Значимые удары'],['td','Тейкдауны'],['sub','Попытки болевых']];
   var TB={team:1,fight:1};
+  function E(sp,ty,title,tour,a,b,off,time,st,ven,x){var f=ty==='fight',e={sp:sp,ty:ty,title:title,tour:tour,sides:[[a,f?'Боец':'Хозяева'],[b,f?'Боец':'Гости']],off:off,time:time,st:st,ven:ven};for(var k in x)e[k]=x[k];return e}
   var EV={
-    s1:{sp:'football',ty:'team',title:'Команда А — Команда Б',tour:'Лига [название]',sides:[['Команда А','Хозяева'],['Команда Б','Гости']],off:0,time:'19:00',st:'soon'},
-    s2:{sp:'ufc',ty:'fight',title:'Главный бой',tour:'UFC · Турнир [название]',sides:[['Участник 1','Боец'],['Участник 2','Боец']],off:0,time:'21:30',st:'soon'},
-    s3:{sp:'f1',ty:'list',title:'Гран-при [название]',tour:'Чемпионат Формулы 1',list:[['Пилот 1','Команда [название]'],['Пилот 2','Команда [название]'],['Пилот 3','Команда [название]']],more:'и другие участники гонки',off:0,time:'22:00',st:'soon'},
-    s4:{sp:'wwe',ty:'list',title:'Событие [название]',tour:'WWE · Шоу',list:[['Борец 1','Матч [название]'],['Борец 2','Матч [название]'],['Борец 3','Матч [название]']],more:'и другие участники шоу',off:0,time:'03:00',st:'soon'},
-    s5:{sp:'basket',ty:'team',title:'Команда В — Команда Г',tour:'Лига [название]',sides:[['Команда В','Хозяева'],['Команда Г','Гости']],off:0,time:'04:30',st:'soon'},
-    r1:{sp:'football',ty:'team',title:'Команда А — Команда Б',tour:'Лига [название]',sides:[['Команда А','Хозяева'],['Команда Б','Гости']],off:-1,time:'20:00',st:'end',sc:[2,1],rows:FR,stats:{pos:[52,48],shots:[12,9],on:[5,4],cor:[6,3],yc:[2,1]}},
-    r2:{sp:'basket',ty:'team',title:'Команда В — Команда Г',tour:'Лига [название]',sides:[['Команда В','Хозяева'],['Команда Г','Гости']],off:-1,time:'19:30',st:'end',sc:[98,94],rows:BR,stats:{fg:[46,44],reb:[41,38],ast:[24,21],to:[11,13]}},
-    r3:{sp:'ufc',ty:'fight',title:'Главный бой',tour:'UFC · Турнир [название]',sides:[['Участник 1','Боец'],['Участник 2','Боец']],off:-1,time:'23:00',st:'end',res:'Победа: Участник 1',rows:UR,stats:{ss:[58,41],td:[2,0],sub:[1,0]}}
+    s1:E('football','team','Real Madrid — Sevilla FC','LALIGA','Real Madrid','Sevilla FC',0,'19:00','soon','Мадрид'),
+    s2:E('ufc','fight','Ilia Topuria — Alexander Volkanovski','UFC · главный бой','Ilia Topuria','Alexander Volkanovski',0,'21:30','soon','Площадка уточняется'),
+    s3:{sp:'f1',ty:'list',title:'Гран-при · демо-этап',tour:'Чемпионат Формулы 1',list:[['Max Verstappen','Red Bull Racing'],['Lando Norris','McLaren'],['Charles Leclerc','Ferrari']],more:'и другие участники гонки',off:0,time:'22:00',st:'soon',ven:'Трасса уточняется'},
+    s4:{sp:'wwe',ty:'list',title:'Шоу Raw · демо-карточка',tour:'WWE · Raw',list:[['Cody Rhodes','WWE'],['Seth Rollins','WWE'],['Rhea Ripley','WWE']],more:'и другие участники шоу',off:1,time:'03:00',st:'soon',ven:'Арена уточняется'},
+    s5:E('basket','team','Golden State Warriors — Denver Nuggets','NBA','Golden State Warriors','Denver Nuggets',0,'04:30','soon','Сан-Франциско'),
+    s6:E('football','team','FC Barcelona — Atlético de Madrid','LALIGA','FC Barcelona','Atlético de Madrid',1,'21:00','soon','Барселона'),
+    s7:E('basket','team','Miami Heat — Milwaukee Bucks','NBA','Miami Heat','Milwaukee Bucks',2,'03:30','soon','Майами'),
+    s8:E('football','team','Manchester United — Newcastle United','Премьер-лига','Manchester United','Newcastle United',3,'18:30','soon','Манчестер'),
+    s9:E('football','team','Inter — PSG','UEFA Champions League','Inter','PSG',2,'22:00','soon','Милан'),
+    r1:E('football','team','Chelsea — Everton','Премьер-лига','Chelsea','Everton',-1,'20:00','end','Лондон',{sc:[2,1],rows:FR,stats:{pos:[52,48],shots:[12,9],on:[5,4],cor:[6,3],yc:[2,1]}}),
+    r2:E('basket','team','New York Knicks — Chicago Bulls','NBA','New York Knicks','Chicago Bulls',-1,'02:00','end','Нью-Йорк',{sc:[98,94],rows:BR,stats:{fg:[46,44],reb:[41,38],ast:[24,21],to:[11,13]}}),
+    r3:E('ufc','fight','Alex Pereira — Jiří Procházka','UFC · главный бой','Alex Pereira','Jiří Procházka',-1,'23:00','end','Площадка уточняется',{res:'Победа: Alex Pereira',rows:UR,stats:{ss:[58,41],td:[2,0],sub:[1,0]}}),
+    r4:E('football','team','Real Sociedad — Villarreal CF','LALIGA','Real Sociedad','Villarreal CF',-2,'18:00','end','Сан-Себастьян',{sc:[1,1],rows:FR,stats:{pos:[49,51],shots:[10,11],on:[4,4],cor:[5,6],yc:[2,2]}}),
+    r5:E('basket','team','Phoenix Suns — Dallas Mavericks','NBA','Phoenix Suns','Dallas Mavericks',-2,'03:00','end','Финикс',{sc:[112,107],rows:BR,stats:{fg:[48,45],reb:[40,37],ast:[26,22],to:[12,14]}})
   };
   var STT={m1:'18:00',m2:'17:00',m3:'18:30',m4:'15:00'};
+
+  /* ===== Рендер v2: расписание, результаты, новости, лента, поиск, карточки ===== */
+  var curSp='all',curRes='all',curNews='all';
+  var EMO={football:'⚽',basket:'🏀',f1:'🏎️',ufc:'🥊',wwe:'🤼',all:'🌍'};
+  var TAG={football:'Футбол',basket:'Баскетбол',ufc:'UFC',f1:'Ф1',wwe:'WWE'};
+  var SPD={football:'Футбол',nba:'Баскетбол · NBA',wwe:'Рестлинг · WWE',ufc:'Бои · UFC',f1:'Формула 1'};
+  var SRCM={football:['Premier League','https://www.premierleague.com/'],nba:['NBA','https://www.nba.com/'],wwe:['WWE','https://www.wwe.com/'],ufc:['UFC','https://www.ufc.com/'],f1:['Formula 1','https://www.formula1.com/']};
+  var NEWS=[
+    {sp:'football',off:0,t:'Как читается турнирная таблица АПЛ',x:'За победу команда получает три очка, за ничью — одно. При равенстве очков сначала сравнивают разницу мячей, затем число забитых. Колонка «Форма» показывает результаты последних пяти матчей.',u:'football'},
+    {sp:'basket',off:-1,t:'NBA: регулярный сезон и play-in',x:'В регулярном сезоне каждая команда играет 82 матча. Клубы, занявшие в конференции места с седьмого по десятое, борются в play-in за последние путёвки в плей-офф.',u:'nba'},
+    {sp:'f1',off:-2,t:'Как начисляются очки в Формуле 1',x:'В основной гонке очки получают десять лучших пилотов: 25, 18, 15, 12, 10, 8, 6, 4, 2 и 1. Кубок конструкторов считается по сумме очков обоих пилотов команды.',u:'f1'},
+    {sp:'ufc',off:-3,t:'Весовые категории UFC: краткий гид',x:'В UFC восемь мужских и четыре женских весовых категории. Чемпион каждой защищает пояс против претендентов из официального рейтинга.',u:'ufc'},
+    {sp:'wwe',off:-4,t:'Raw, SmackDown и NXT: чем отличаются бренды',x:'Raw и SmackDown — главные еженедельные шоу WWE с отдельными составами. NXT — третий бренд, где выступают и развиваются молодые рестлеры.',u:'wwe'},
+    {sp:'all',off:-5,t:'Откуда SportWorld берёт данные',x:'Каталог команд и спортсменов сверен с официальными сайтами лиг. Расписание, счета, таблицы и live в этой версии демонстрационные; для реальных обновлений нужен спортивный API.'}
+  ];
+  function hs(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h}
+  function rv(s,a,b,d){return +(a+(hs(s)%1000)/1000*(b-a)).toFixed(d)}
+  function dkey(off){var d=new Date();d.setDate(d.getDate()+off);return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+  function shortDate(off){var d=new Date();d.setDate(d.getDate()+off);return d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'})}
+  function dayLbl(off){return off===0?'Сегодня':off===1?'Завтра':off===-1?'Вчера':shortDate(off)}
+  function evRow(id){
+    var e=EV[id],end=e.st==='end';
+    return '<div class="row" data-ev="'+id+'" data-s="'+e.sp+'" tabindex="0" role="link" aria-label="Открыть страницу события: '+e.title+'">'+(end?'':'<div class="time">'+e.time+'</div>')+
+      '<div class="t"><b>'+e.title+'</b><span>'+e.tour+' · '+dayLbl(e.off)+'</span></div>'+
+      (end?'<div class="score">'+(e.sc?e.sc[0]+' : '+e.sc[1]:'Победа')+'</div>':'<span class="tag">'+TAG[e.sp]+'</span>')+
+      '<button class="lnk" type="button" data-watch="'+(end?'rec':'soon')+'">'+(end?'Запись':'Смотреть')+'</button></div>';
+  }
+  function armRows(root){root.querySelectorAll('.row[data-ev]').forEach(function(r){r.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target===r)openEv(r.getAttribute('data-ev'))})})}
+  function ids(end,sp,date){
+    return Object.keys(EV).filter(function(i){var e=EV[i];return (e.st==='end')===end&&(sp==='all'||e.sp===sp)&&(!date||dkey(e.off)===date)})
+      .sort(function(a,b){var x=EV[a],y=EV[b];return end?(y.off-x.off):((x.off*2400+parseInt(x.time,10))-(y.off*2400+parseInt(y.time,10)))});
+  }
+  function renderSchedule(){
+    var d=document.getElementById('sch-date').value,box=document.getElementById('sch-list'),a=ids(false,curSp,d);
+    box.innerHTML=a.length?a.map(function(i){return evRow(i)}).join(''):'<div class="empty" style="display:block">'+(d?'На выбранную дату событий нет. Попробуйте другой день или вид спорта.':'В этой категории пока нет событий')+'</div>';
+    armRows(box);
+  }
+  function renderResults(){
+    var box=document.getElementById('res-list'),a=ids(true,curRes);
+    box.innerHTML=a.length?a.map(function(i){return evRow(i)}).join(''):'<div class="empty" style="display:block">Результатов по этому виду спорта пока нет</div>';
+    armRows(box);
+  }
+  function renderNews(){
+    document.getElementById('news-grid').innerHTML=NEWS.filter(function(n){return curNews==='all'||n.sp===curNews}).map(function(n){
+      var cat=n.sp==='all'?'Все виды спорта':SPN[n.sp],src=n.u?SRCM[n.u]:null;
+      return '<article class="news-card"><div class="news-art">'+EMO[n.sp]+'</div><div class="news-body"><div class="nmeta"><span class="new-meta">'+cat+'</span><time datetime="'+dkey(n.off)+'">'+shortDate(n.off)+'</time><span class="demo-chip">Справка</span></div><h3>'+n.t+'</h3><p>'+n.x+'</p>'+(src?'<a class="news-src" href="'+src[1]+'" target="_blank" rel="noopener noreferrer">Источник: '+src[0]+'</a>':'')+'</div></article>';
+    }).join('');
+  }
+  function chips(sel,fn){document.querySelectorAll(sel+' .cat2').forEach(function(c){c.addEventListener('click',function(){document.querySelectorAll(sel+' .cat2').forEach(function(x){x.classList.toggle('on',x===c)});fn(c.getAttribute('data-k'))})})}
+  chips('#res-cats',function(k){curRes=k;renderResults()});
+  chips('#news-cats',function(k){curNews=k;renderNews()});
+  var dIn=document.getElementById('sch-date');
+  dIn.addEventListener('change',renderSchedule);
+  document.getElementById('sch-today').addEventListener('click',function(){dIn.value=dkey(0);renderSchedule()});
+  document.getElementById('sch-all').addEventListener('click',function(){dIn.value='';renderSchedule()});
+  renderSchedule();renderResults();renderNews();
+  document.getElementById('side-list').innerHTML=ids(false,'all','').filter(function(i){return EV[i].off===0}).slice(0,3).map(function(i){return evRow(i)}).join('');
+
+  /* Адаптивное меню */
+  var bg=document.getElementById('burger'),nv=document.getElementById('mainnav');
+  bg.addEventListener('click',function(){var o=nv.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
+  nv.addEventListener('click',function(e){if(e.target.closest('a')){nv.classList.remove('open');bg.setAttribute('aria-expanded','false')}});
+
+  /* Персональная лента */
+  var TOURSP={'UEFA Champions League':'football'};
+  function favSport(v){var n=favLabel(v).name,it=(directory||[]).filter(function(i){return i.name===n})[0];return it?(it.sport==='nba'?'basket':it.sport):(TOURSP[n]||null)}
+  function buildFeed(arr){
+    if(!arr.length)return '<p class="empty2">Добавьте команды, спортсменов или турниры, чтобы собрать свою ленту.</p>';
+    var evs={},news={};
+    arr.forEach(function(v){
+      var n=favLabel(v).name.toLowerCase(),sp=favSport(v);
+      Object.keys(EV).forEach(function(id){var e=EV[id],t=(e.title+' '+e.tour+' '+(e.list||[]).map(function(x){return x[0]}).join(' ')).toLowerCase();if(t.indexOf(n)>-1&&!evs[id])evs[id]=favLabel(v).name});
+      NEWS.forEach(function(nw,i){if(sp&&nw.sp===sp)news[i]=1});
+    });
+    var eid=Object.keys(evs).sort(function(a,b){var x=EV[a],y=EV[b],ex=x.st==='end'?1e6:0,ey=y.st==='end'?1e6:0;return (ex+x.off*2400)-(ey+y.off*2400)}).slice(0,6);
+    var h=eid.map(function(id){var e=EV[id];return '<div class="fav-item" data-ev="'+id+'" tabindex="0"><span>'+e.title+'<small>'+(e.st==='end'?'Результат':'Событие')+' · '+dayLbl(e.off)+(e.st==='end'?'':' · '+e.time)+' · из избранного: '+evs[id]+'</small></span><span class="tag">'+TAG[e.sp]+'</span></div>'}).join('');
+    h+=Object.keys(news).slice(0,3).map(function(i){var nw=NEWS[i];return '<a class="fav-item" href="#news"><span>'+nw.t+'<small>Справка · '+SPN[nw.sp]+' · '+shortDate(nw.off)+'</small></span><span class="tag">Материал</span></a>'}).join('');
+    return h||'<p class="empty2">Пока нет событий и материалов по вашему избранному. Загляните позже или добавьте другие интересы.</p>';
+  }
+
+  /* Модальная карточка каталога + сравнение */
+  var mod=document.getElementById('modal'),mb=document.getElementById('m-body'),curCard=null;
+  function showModal(h){mb.innerHTML=h;mod.hidden=false;document.getElementById('m-close').focus()}
+  function closeModal(){mod.hidden=true}
+  mod.addEventListener('click',function(e){if(e.target===mod||e.target.id==='m-close'||e.target.closest('[data-ev]'))closeModal()});
+  function cmp(a,b){
+    var fb=a.sport==='football',rows=fb?[['Сила (рейтинг)',60,95,0],['Забито за матч',.9,2.8,2],['Пропущено за матч',.6,1.9,2],['Владение, %',42,62,0]]:[['Очки за игру',104,122,1],['Пропущено за игру',104,121,1],['Бросков с игры, %',44,51,1],['Подборы за игру',40,50,1]];
+    return '<table class="cmp"><thead><tr><th></th><th>'+a.name+'</th><th>'+b.name+'</th></tr></thead><tbody>'+rows.map(function(r){
+      var x=rv(a.name+r[0],r[1],r[2],r[3]),y=rv(b.name+r[0],r[1],r[2],r[3]),low=r[0].indexOf('Пропущено')===0,xw=low?x<y:x>y,yw=low?y<x:y>x;
+      return '<tr><td>'+r[0]+'</td><td class="'+(xw?'w':'')+'">'+x+'</td><td class="'+(yw?'w':'')+'">'+y+'</td></tr>';
+    }).join('')+'</tbody></table><p class="section-note">Демо-показатели: сгенерированы и не отражают реальную статистику.</p>';
+  }
+  function openCard(i){
+    var it=directory[i];if(!it)return;curCard=it;
+    var key=(it.type==='team'?'team':'athlete')+':'+it.name;
+    var rel=Object.keys(EV).filter(function(id){var e=EV[id];return e.title.indexOf(it.name)>-1||(e.list||[]).some(function(x){return x[0]===it.name})});
+    var h='<div class="evh"><span class="tag">'+SPD[it.sport]+'</span><span class="demo-chip">Профиль-макет</span></div><h2 id="m-title">'+it.icon+' '+it.name+'</h2><p class="section-note" style="margin:0 0 12px">'+it.detail+'</p>'+
+      '<dl class="evinfo"><div class="irow"><dt>Тип</dt><dd>'+(it.type==='team'?'Команда / клуб':'Спортсмен')+'</dd></div><div class="irow"><dt>Вид спорта</dt><dd>'+SPD[it.sport]+'</dd></div><div class="irow"><dt>Событий в демо</dt><dd>'+(rel.length||'нет')+'</dd></div></dl>';
+    if(rel.length)h+='<h3>События</h3>'+rel.map(function(id){var e=EV[id];return '<div class="fav-item" data-ev="'+id+'"><span>'+e.title+'<small>'+dayLbl(e.off)+' · '+e.tour+'</small></span><span class="tag">'+(e.st==='end'?'Итог':e.time)+'</span></div>'}).join('');
+    if(it.type==='team'&&(it.sport==='football'||it.sport==='nba')){
+      h+='<h3>Сравнить с другой командой</h3><select id="cmp-sel" aria-label="Выбор команды для сравнения"><option value="">Выберите команду…</option>'+directory.map(function(x,j){return x.type==='team'&&x.sport===it.sport&&x.name!==it.name?'<option value="'+j+'">'+x.name+'</option>':''}).join('')+'</select><div id="cmp-out"></div>';
+    }
+    h+='<p class="section-note">Биография, состав и актуальная статистика появятся после подключения спортивного API. Официальный сайт: <a href="'+SRCM[it.sport][1]+'" target="_blank" rel="noopener noreferrer" style="color:var(--purple);text-decoration:underline">'+SRCM[it.sport][0]+'</a></p><button class="fav-btn" type="button" data-fav="'+key.replace(/"/g,'&quot;')+'">☆ Добавить</button>';
+    showModal(h);renderFavs();
+  }
+  mb.addEventListener('change',function(e){if(e.target.id==='cmp-sel'){var b=directory[e.target.value];document.getElementById('cmp-out').innerHTML=b?cmp(curCard,b):''}});
+  document.addEventListener('click',function(e){var mo=e.target.closest('[data-more]');if(mo)openCard(+mo.getAttribute('data-more'))});
+
+  /* Поиск по сайту */
+  var gs=document.getElementById('gs'),gr=document.getElementById('gres');
+  function hideRes(){gr.classList.remove('show')}
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeModal();hideRes()}});
+  document.addEventListener('click',function(e){if(!e.target.closest('.gsearch'))hideRes()});
+  gs.addEventListener('input',function(){
+    var q=gs.value.trim().toLowerCase();if(q.length<2){hideRes();return}
+    var o=[];
+    (directory||[]).forEach(function(it,i){if((it.name+' '+it.detail).toLowerCase().indexOf(q)>-1)o.push(['d:'+i,it.icon+' '+it.name,it.type==='team'?'команда':'спортсмен'])});
+    o=o.slice(0,6);
+    Object.keys(EV).forEach(function(id){var e=EV[id],t=(e.title+' '+e.tour+' '+(e.list||[]).map(function(x){return x[0]}).join(' ')).toLowerCase();if(t.indexOf(q)>-1)o.push(['e:'+id,'📅 '+e.title,dayLbl(e.off)])});
+    Object.keys(LG).forEach(function(k){if((LG[k].n+' '+LG[k].full).toLowerCase().indexOf(q)>-1)o.push(['t:'+k,'🏆 '+LG[k].full,'таблица'])});
+    NEWS.forEach(function(n,i){if(n.t.toLowerCase().indexOf(q)>-1)o.push(['n:'+i,'📰 '+n.t,'материал'])});
+    gr.innerHTML=o.length?o.slice(0,12).map(function(r){return '<button type="button" data-g="'+r[0]+'"><span>'+r[1]+'</span><small>'+r[2]+'</small></button>'}).join(''):'<div class="empty2" style="padding:12px">Ничего не найдено</div>';
+    gr.classList.add('show');
+  });
+  gr.addEventListener('click',function(e){
+    var b=e.target.closest('[data-g]');if(!b)return;
+    var p=b.getAttribute('data-g').split(':');hideRes();gs.value='';nv.classList.remove('open');
+    if(p[0]==='d')openCard(+p[1]);
+    else if(p[0]==='e')openEv(p[1]);
+    else if(p[0]==='t'){view('home');renderTable(p[1]);document.getElementById('tables').scrollIntoView()}
+    else{view('home');document.getElementById('news').scrollIntoView()}
+  });
   function tmrText(m){
     if(m.st==='break')return 'Перерыв';
     if(m.st==='end')return 'Матч завершён';
@@ -796,9 +976,9 @@ main,footer{position:relative;z-index:1}
       }).join('');
     }else stats='<p class="empty2">Статистика появится после начала события.</p>';
     var k=e.st==='end'?'rec':(e.st==='soon'?'soon':'live');
-    var info='<dl class="evinfo"><div class="irow"><dt>Дата</dt><dd>'+dateStr(e.off)+'</dd></div><div class="irow"><dt>Время</dt><dd>'+(e.st==='soon'?e.time:(e.st==='end'?'Начало в '+e.time:'Начало в '+e.time+' · идёт'))+'</dd></div><div class="irow"><dt>Турнир</dt><dd>'+e.tour+'</dd></div><div class="irow"><dt>Вид спорта</dt><dd>'+SPN[e.sp]+'</dd></div></dl>';
+    var info='<dl class="evinfo"><div class="irow"><dt>Дата</dt><dd>'+dateStr(e.off)+'</dd></div><div class="irow"><dt>Время</dt><dd>'+(e.st==='soon'?e.time:(e.st==='end'?'Начало в '+e.time:'Начало в '+e.time+' · идёт'))+'</dd></div><div class="irow"><dt>Турнир</dt><dd>'+e.tour+'</dd></div><div class="irow"><dt>Вид спорта</dt><dd>'+SPN[e.sp]+'</dd></div><div class="irow"><dt>Место</dt><dd>'+(e.ven||'Уточняется')+'</dd></div><div class="irow"><dt>Данные</dt><dd>Демонстрационные</dd></div></dl>';
     var strm='<div class="pnl strm"><h2>'+(k==='rec'?'Официальная запись':'Официальная трансляция')+'</h2><p>SportWorld не показывает видео сам. Мы даём только ссылку на официального правообладателя.</p><span class="src">[официальный сайт правообладателя]</span><button class="btn c" type="button" data-evt="Переход на сайт правообладателя (демо)">Открыть на официальном сайте</button><button class="btn s" type="button" data-evw="'+k+'">Экран трансляции</button></div>';
-    evRoot.innerHTML='<div class="evh"><span class="tag">'+SPN[e.sp]+'</span><span class="tag">'+e.tour+'</span>'+stBadge(e.st)+'</div><h1 class="evt">'+e.title+'</h1>'+
+    evRoot.innerHTML='<div class="evh"><span class="tag">'+SPN[e.sp]+'</span><span class="tag">'+e.tour+'</span>'+stBadge(e.st)+'<span class="demo-chip">Демо</span></div><h1 class="evt">'+e.title+'</h1>'+
       '<div class="evgrid"><div><div class="pnl">'+mid+'</div><div class="pnl"><h2>Статистика</h2>'+stats+'</div></div><aside><div class="pnl"><h2>О событии</h2>'+info+'</div>'+strm+'</aside></div>';
   }
   function openEv(id){
@@ -837,7 +1017,7 @@ main,footer{position:relative;z-index:1}
     r.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target===r){openEv(r.getAttribute('data-ev'))}});
   });
 
-  document.querySelectorAll('[data-watch]').forEach(function(b){b.addEventListener('click',function(e){
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-watch]');if(!b)return;
     e.preventDefault();
     var k=b.getAttribute('data-watch'),box=b.closest('.row')||b.closest('.live')||b.closest('.mc');
     var te=box.querySelector('.t b')||box.querySelector('h2');
@@ -851,7 +1031,7 @@ main,footer{position:relative;z-index:1}
     bd.textContent=k==='live'?'LIVE':(k==='rec'?'Запись':'Скоро'+(time?' · '+time.textContent:''));
     document.getElementById('w-cap').textContent=k==='live'?'Прямой эфир · макет экрана, без видео':(k==='rec'?'Запись события · макет экрана, без видео':'Трансляция ещё не началась · макет экрана, без видео');
     view('watch');
-  })});
+  });
 
   /* Избранное: локальное сохранение в браузере */
   var favKey='sportworld_favorites_v1';
@@ -896,10 +1076,7 @@ main,footer{position:relative;z-index:1}
       var x=favLabel(v);
       return '<div class="fav-item"><span>'+x.name+'<small>'+({team:'Команда',athlete:'Спортсмен',tournament:'Турнир'}[x.type]||'Избранное')+'</small></span><button class="fav-btn" data-remove="'+v.replace(/"/g,'&quot;')+'">Удалить</button></div>';
     }).join(''):'<p class="empty2">Пока ничего не добавлено.</p>';
-    feed.innerHTML=arr.length?arr.map(function(v){
-      var x=favLabel(v);
-      return '<div class="fav-item"><span>'+x.name+'<small>Персональная лента · '+({team:'команда',athlete:'спортсмен',tournament:'турнир'}[x.type]||'интерес')+'</small></span><span class="tag">Подписка</span></div>';
-    }).join(''):'<p class="empty2">Добавьте интересы в избранное, чтобы собрать свою ленту.</p>';
+    feed.innerHTML=buildFeed(arr);
   }
   document.addEventListener('click',function(e){
     var add=e.target.closest('[data-fav]');
@@ -1000,7 +1177,7 @@ main,footer{position:relative;z-index:1}
         '<div class="catalog-top"><span class="catalog-icon">'+item.icon+'</span><span class="new-meta">'+
         ({football:'Футбол',nba:'NBA',wwe:'WWE',ufc:'UFC',f1:'Формула 1'}[item.sport])+
         '</span></div><h3>'+item.name+'</h3><p>'+item.detail+'</p>'+
-        '<button class="fav-btn" type="button" data-fav="'+key.replace(/"/g,'&quot;')+'">☆ Добавить</button></article>';
+        '<button class="fav-btn" type="button" data-more="'+directory.indexOf(item)+'" style="margin-bottom:8px">Подробнее</button><button class="fav-btn" type="button" data-fav="'+key.replace(/"/g,'&quot;')+'">☆ Добавить</button></article>';
     }).join('');
     if(!list.length)grid.innerHTML='<p class="empty2">По вашему запросу ничего не найдено.</p>';
     renderFavs();
@@ -1009,17 +1186,30 @@ main,footer{position:relative;z-index:1}
   document.getElementById('catalog-filter').addEventListener('change',renderDirectory);
   renderDirectory();
 
-  /* Демонстрационные турнирные таблицы */
-  var standings={
-    epl:{head:['#','Клуб','И','О'],rows:[['1','Arsenal','10','25'],['2','Manchester City','10','23'],['3','Liverpool','10','22'],['4','Aston Villa','10','20'],['5','Tottenham','10','18']]},
-    laliga:{head:['#','Клуб','И','О'],rows:[['1','Real Madrid','10','27'],['2','Barcelona','10','24'],['3','Girona','10','22'],['4','Atlético Madrid','10','20'],['5','Real Sociedad','10','18']]},
-    ucl:{head:['#','Клуб','И','О'],rows:[['1','Real Madrid','6','16'],['2','Bayern München','6','14'],['3','Manchester City','6','13'],['4','Inter','6','12'],['5','PSG','6','10']]},
-    nba:{head:['#','Команда','И','П'],rows:[['1','Boston Celtics','10','8'],['2','Denver Nuggets','10','7'],['3','Milwaukee Bucks','10','7'],['4','Phoenix Suns','10','6'],['5','Los Angeles Lakers','10','6']]}
+  /* Демонстрационные турнирные таблицы (детерминированная генерация, не реальные данные) */
+  var LG={
+    epl:{n:'АПЛ',full:'Premier League',fb:1,t:['Arsenal','Manchester City','Liverpool','Chelsea','Aston Villa','Newcastle United','Tottenham Hotspur','Manchester United']},
+    laliga:{n:'Ла Лига',full:'LALIGA',fb:1,t:['Real Madrid','FC Barcelona','Atlético de Madrid','Athletic Club','Real Sociedad','Villarreal CF','Real Betis','Sevilla FC']},
+    bundes:{n:'Бундеслига',full:'Bundesliga',fb:1,t:['Bayern München','Bayer Leverkusen','Borussia Dortmund','RB Leipzig','Eintracht Frankfurt','VfB Stuttgart','SC Freiburg','Werder Bremen']},
+    ucl:{n:'Лига чемпионов',full:'UEFA Champions League',fb:1,t:['Real Madrid','Bayern München','Manchester City','Inter','PSG','Arsenal','Liverpool','FC Barcelona']},
+    nba:{n:'NBA',full:'NBA',t:['Boston Celtics','Oklahoma City Thunder','Denver Nuggets','New York Knicks','Cleveland Cavaliers','Los Angeles Lakers','Milwaukee Bucks','Phoenix Suns']}
   };
+  function formOf(s,p,fb){return [0,1,2,3,4].map(function(j){var r=(hs(s+'f'+j)%100)/100;return r<p?'w':(fb&&r<p+.18?'d':'l')})}
   function renderTable(key){
-    var t=standings[key];if(!t)return;
-    document.getElementById('standing-head').innerHTML='<tr>'+t.head.map(function(x){return '<th>'+x+'</th>'}).join('')+'</tr>';
-    document.getElementById('standing-body').innerHTML=t.rows.map(function(r){return '<tr>'+r.map(function(x){return '<td>'+x+'</td>'}).join('')+'</tr>'}).join('');
+    var L=LG[key];if(!L)return;
+    var g=key==='ucl'?6:(L.fb?10:20),fb=!!L.fb;
+    var rows=L.t.map(function(n){
+      var s=key+n,p=rv(s+'p',.2,.85,3),w=Math.round(g*p*.9);
+      if(fb){var d=Math.min(g-w,Math.round(rv(s+'d',0,.3,2)*g));return {n:n,w:w,d:d,l:g-w-d,gf:Math.round(g*rv(s+'gf',.9,2.6,2)),ga:Math.round(g*rv(s+'ga',.6,1.8,2)),pts:3*w+d,f:formOf(s,p,1)}}
+      return {n:n,w:w,l:g-w,pts:w,f:formOf(s,p,0)};
+    });
+    rows.sort(function(a,b){return b.pts-a.pts||((b.gf-b.ga)||0)-((a.gf-a.ga)||0)});
+    var max=fb?g*3:g,L2={w:'В',d:'Н',l:'П'};
+    document.getElementById('standing-head').innerHTML='<tr>'+(fb?['#','Клуб','И','В','Н','П','РМ','О','Форма']:['#','Команда','И','В','П','%','Форма']).map(function(x){return '<th>'+x+'</th>'}).join('')+'</tr>';
+    document.getElementById('standing-body').innerHTML=rows.map(function(r,i){
+      var bar='<i class="pbar" style="width:'+Math.round(r.pts/max*100)+'%"></i>',fm='<td class="fm">'+r.f.map(function(x){return '<i class="'+x+'">'+L2[x]+'</i>'}).join('')+'</td>';
+      return '<tr><td>'+(i+1)+'</td><td>'+r.n+'</td><td>'+g+'</td><td>'+r.w+'</td>'+(fb?'<td>'+r.d+'</td><td>'+r.l+'</td><td>'+((r.gf-r.ga>0?'+':'')+(r.gf-r.ga))+'</td><td><b>'+r.pts+'</b>'+bar+'</td>':'<td>'+r.l+'</td><td><b>'+Math.round(r.w/g*100)+'%</b>'+bar+'</td>')+fm+'</tr>';
+    }).join('');
     document.querySelectorAll('[data-table]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-table')===key)});
   }
   document.querySelectorAll('[data-table]').forEach(function(b){b.addEventListener('click',function(){renderTable(b.getAttribute('data-table'))})});
