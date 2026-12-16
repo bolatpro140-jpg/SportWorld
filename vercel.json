@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/sportworld-catalog.html"
+    }
+  ]
+}
